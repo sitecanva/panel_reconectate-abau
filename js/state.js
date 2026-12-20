@@ -18,7 +18,7 @@ const defaultState = {
     footerFuenteText: "Colaboración y fuente de datos: Servicios Masivos - Mercados Masivos (VPSS)",
     footerDateDisplay: "20/12/2026"
   },
-  dataVersion: "2026-12-20-sheet",
+  dataVersion: "2026-12-20-sheet-v2",
   metrics: {
     universo: 30770,
     metaPct: 13.0257,
@@ -95,38 +95,80 @@ const defaultState = {
   },
   activeCampaign: "reconectate",
   mantenteConectado: {
-    universo: 30770,
-    metaPct: 13.0257,
-    fuerzaVenta: 70,
-    talentoHumanoAsignado: 70,
-    recuperados: 3,
-    avanceAtencion: 56.21,
-    retencionExitosa: 31.94,
-    startDateDisplay: "03/08/2026 - 07/10/2026",
-    timeDisplay: "07:34 p.m.",
+    universo: 6826,
+    metaPct: 20.00,
+    fuerzaVenta: 39,
+    talentoHumanoAsignado: 39,
+    recuperados: 487,
+    avanceAtencion: 61.15,
+    retencionExitosa: 31.43,
+    startDateDisplay: "03/08/2026 - 20/12/2026",
+    timeDisplay: "11:26 a. m.",
     channelDisplay: "Gestión de Llamadas Salientes",
     gestionTotal: [
-      { name: "Sin categoria", count: 24, pct: 75.00, color: "#94a3b8" },
-      { name: "Exitosa", count: 3, pct: 9.38, color: "#66FFFF" },
-      { name: "No Exitosa", count: 5, pct: 15.63, color: "#FF00A8" }
+      { name: "Pendiente por gestionar", count: 2652, pct: 38.85, color: "#94a3b8" },
+      { name: "Exitosa", count: 1312, pct: 19.22, color: "#66FFFF" },
+      { name: "No Exitosa", count: 2862, pct: 41.93, color: "#FF00A8" }
     ],
     tipoGestion: [
-      { name: "Sin categoria", count: 16, pct: 66.67, color: "#94a3b8" },
-      { name: "Derivado recuperado (Mantente Conectado)", count: 3, pct: 12.50, color: "#66FFFF" },
-      { name: "Desconoce el servicio", count: 1, pct: 4.17, color: "#a855f7" },
-      { name: "No Contactado", count: 3, pct: 12.50, color: "#f97316" },
-      { name: "Tiene otro operador contratado", count: 1, pct: 4.17, color: "#FFED00" }
+      { name: "Pendiente por gestionar", count: 2814, pct: 41.25, color: "#94a3b8" },
+      { name: "No Contactado", count: 1900, pct: 27.85, color: "#f97316" },
+      { name: "Derivado recuperado (Mantente Conectado)", count: 487, pct: 7.14, color: "#66FFFF" },
+      { name: "No desea el servicio", count: 279, pct: 4.09, color: "#FF00A8" },
+      { name: "Retiro del servicio", count: 276, pct: 4.05, color: "#a855f7" },
+      { name: "Usuario pasará por la oficina de Cantv", count: 204, pct: 2.99, color: "#FFED00" },
+      { name: "Servicio Inactivo", count: 182, pct: 2.67, color: "#94a3b8" },
+      { name: "Mensaje a tercero", count: 76, pct: 1.11, color: "#38bdf8" },
+      { name: "O/S RXP", count: 70, pct: 1.03, color: "#c084fc" },
+      { name: "Compromiso de pago", count: 70, pct: 1.03, color: "#00bfa5" },
+      { name: "Sin teléfono de contacto", count: 50, pct: 0.73, color: "#94a3b8" },
+      { name: "Pendiente aplicación del Plan especial de cobranza", count: 48, pct: 0.70, color: "#94a3b8" },
+      { name: "No  aceptó ningún plan de negociación", count: 44, pct: 0.64, color: "#94a3b8" },
+      { name: "Imposibilidad de pago", count: 42, pct: 0.62, color: "#94a3b8" },
+      { name: "Rellamar", count: 34, pct: 0.50, color: "#94a3b8" },
+      { name: "Tiene otro operador contratado", count: 29, pct: 0.43, color: "#FFED00" },
+      { name: "Se aplicación del Plan especial de cobranza y se recuperó el servicio", count: 29, pct: 0.43, color: "#66FFFF" },
+      { name: "Desconoce el servicio", count: 28, pct: 0.41, color: "#a855f7" },
+      { name: "No desea suministrar información", count: 26, pct: 0.38, color: "#94a3b8" },
+      { name: "Nunca funcionó", count: 23, pct: 0.34, color: "#94a3b8" },
+      { name: "Desconoce el servicio facturado (familiar/tercero)", count: 18, pct: 0.26, color: "#94a3b8" },
+      { name: "Nueva tipicafición", count: 12, pct: 0.18, color: "#94a3b8" },
+      { name: "Mudanza", count: 10, pct: 0.15, color: "#94a3b8" },
+      { name: "Inmueble desocupado/Fuera del país", count: 9, pct: 0.13, color: "#94a3b8" },
+      { name: "solvente", count: 8, pct: 0.12, color: "#94a3b8" },
+      { name: "Inmueble desocupado", count: 8, pct: 0.12, color: "#94a3b8" },
+      { name: "Titular fallecido", count: 7, pct: 0.10, color: "#94a3b8" },
+      { name: "lo pensara", count: 6, pct: 0.09, color: "#94a3b8" },
+      { name: "se niega a pagar", count: 5, pct: 0.07, color: "#94a3b8" },
+      { name: "Inmueble con etiqueta roja", count: 5, pct: 0.07, color: "#94a3b8" },
+      { name: "Inmueble con etiqueta amarilla", count: 4, pct: 0.06, color: "#94a3b8" },
+      { name: "Confirmación del retiro del servicio", count: 4, pct: 0.06, color: "#94a3b8" },
+      { name: "usuario pasara por oficina comercial", count: 3, pct: 0.04, color: "#94a3b8" },
+      { name: "Usuario con deuda en otro servicio, pendiente por pago", count: 3, pct: 0.04, color: "#94a3b8" },
+      { name: "Servicio Recuperadopor otro Canal", count: 3, pct: 0.04, color: "#94a3b8" },
+      { name: "Pendiente por fusión de la roseta", count: 1, pct: 0.01, color: "#94a3b8" },
+      { name: "Pendiente por construcción acometida interna", count: 1, pct: 0.01, color: "#94a3b8" },
+      { name: "Pendiente por Cable Drop", count: 1, pct: 0.01, color: "#94a3b8" },
+      { name: "Pasara por la oficina", count: 1, pct: 0.01, color: "#94a3b8" },
+      { name: "ONT dañado", count: 1, pct: 0.01, color: "#94a3b8" },
+      { name: "no desea suministrar informacion", count: 1, pct: 0.01, color: "#94a3b8" }
     ],
     gestionRegional: [
-      { name: "Guayana", count: 18, pct: 75.00 },
-      { name: "Los Llanos", count: 6, pct: 25.00 }
+      { name: "Andes", count: 544, pct: 13.03 },
+      { name: "Capital", count: 659, pct: 15.79 },
+      { name: "Central", count: 1176, pct: 28.17 },
+      { name: "Guayana", count: 448, pct: 10.73 },
+      { name: "Los Andes", count: 33, pct: 0.79 },
+      { name: "Los Llanos", count: 565, pct: 13.54 },
+      { name: "Occidente", count: 200, pct: 4.79 },
+      { name: "Oriente", count: 549, pct: 13.15 }
     ]
   }
 };
 
 // CURRENT WORKING STATE (LOAD FROM LOCALSTORAGE IF AVAILABLE)
 let ReportState = JSON.parse(localStorage.getItem("aba_ultra_report_state")) || JSON.parse(JSON.stringify(defaultState));
-if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-20-sheet") {
+if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-20-sheet-v2") {
   ReportState = JSON.parse(JSON.stringify(defaultState));
   localStorage.setItem("aba_ultra_report_state", JSON.stringify(ReportState));
 }
@@ -146,17 +188,17 @@ if (ReportState.texts && !ReportState.texts.footerImpulsoPrefix) {
 }
 if (!ReportState.smsMetrics) ReportState.smsMetrics = JSON.parse(JSON.stringify(defaultState.smsMetrics));
 if (!ReportState.mantenteConectado) ReportState.mantenteConectado = JSON.parse(JSON.stringify(defaultState.mantenteConectado));
-if (ReportState.mantenteConectado.avanceAtencion === undefined) ReportState.mantenteConectado.avanceAtencion = 56.21;
-if (ReportState.mantenteConectado.retencionExitosa === undefined) ReportState.mantenteConectado.retencionExitosa = 31.94;
-if (ReportState.mantenteConectado.talentoHumanoAsignado === undefined) ReportState.mantenteConectado.talentoHumanoAsignado = ReportState.mantenteConectado.fuerzaVenta || 70;
+if (ReportState.mantenteConectado.avanceAtencion === undefined) ReportState.mantenteConectado.avanceAtencion = 61.15;
+if (ReportState.mantenteConectado.retencionExitosa === undefined) ReportState.mantenteConectado.retencionExitosa = 31.43;
+if (ReportState.mantenteConectado.talentoHumanoAsignado === undefined) ReportState.mantenteConectado.talentoHumanoAsignado = ReportState.mantenteConectado.fuerzaVenta || 39;
 if (!ReportState.activeCampaign) ReportState.activeCampaign = "reconectate";
 if (ReportState.metrics && (ReportState.metrics.universo === 20040 || !ReportState.metrics.universo || ReportState.metrics.metaPct > 100 || (ReportState.metrics.universo === 29040 && (ReportState.metrics.metaPct === 20 || ReportState.metrics.metaPct === 32.3933 || ReportState.metrics.metaPct === 13.8017)))) {
   ReportState.metrics.universo = 30770;
   ReportState.metrics.metaPct = 13.0257;
 }
-if (ReportState.mantenteConectado && (ReportState.mantenteConectado.universo === 20040 || !ReportState.mantenteConectado.universo || ReportState.mantenteConectado.metaPct > 100 || (ReportState.mantenteConectado.universo === 29040 && (ReportState.mantenteConectado.metaPct === 20 || ReportState.mantenteConectado.metaPct === 32.3933 || ReportState.mantenteConectado.metaPct === 13.8017)))) {
-  ReportState.mantenteConectado.universo = 30770;
-  ReportState.mantenteConectado.metaPct = 13.0257;
+if (ReportState.mantenteConectado && (ReportState.mantenteConectado.universo === 20040 || ReportState.mantenteConectado.universo === 29040 || ReportState.mantenteConectado.universo === 30770 || !ReportState.mantenteConectado.universo || ReportState.mantenteConectado.metaPct > 100)) {
+  ReportState.mantenteConectado.universo = 6826;
+  ReportState.mantenteConectado.metaPct = 20.00;
 }
 
 // SAVE STATE TO LOCALSTORAGE

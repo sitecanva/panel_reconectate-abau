@@ -923,11 +923,11 @@ function renderMantenteConectado() {
   if (!ReportState.mantenteConectado) return;
   const mc = ReportState.mantenteConectado;
 
-  const universo = Number(mc.universo) || 30770;
+  const universo = Number(mc.universo) || 6826;
   const metaPct = Number(mc.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
-  const fuerzaVenta = Number(mc.fuerzaVenta) || 60;
-  const recuperados = Number(mc.recuperados) || 3;
+  const fuerzaVenta = Number(mc.fuerzaVenta) || 39;
+  const recuperados = Number(mc.recuperados) || 487;
   const conversionPct = metaGlobal > 0 ? (recuperados / metaGlobal) * 100 : 0;
 
   const elUniverso = document.getElementById("mcKpiUniverso");
@@ -954,7 +954,7 @@ function renderMantenteConectado() {
   if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${fmtMcMetaPct}% Cartera)`;
 
   // Render Talento Humano Asignado & Efectividad KPI Cards
-  const talentoVal = mc.talentoHumanoAsignado || mc.fuerzaVenta || 70;
+  const talentoVal = mc.talentoHumanoAsignado || mc.fuerzaVenta || 39;
   const elTalento = document.getElementById("mcKpiTalentoHumano");
   const elTalentoAgentes = document.getElementById("mcKpiTalentoAgentes");
   if (elTalento) elTalento.innerText = talentoVal.toLocaleString("es-VE");
@@ -965,8 +965,8 @@ function renderMantenteConectado() {
   const barAvance = document.getElementById("mcBarAvanceAtencion");
   const barRetencion = document.getElementById("mcBarRetencionExitosa");
 
-  const avanceVal = mc.avanceAtencion !== undefined ? Number(mc.avanceAtencion) : 56.21;
-  const retencionVal = mc.retencionExitosa !== undefined ? Number(mc.retencionExitosa) : 31.94;
+  const avanceVal = mc.avanceAtencion !== undefined ? Number(mc.avanceAtencion) : 61.15;
+  const retencionVal = mc.retencionExitosa !== undefined ? Number(mc.retencionExitosa) : 31.43;
 
   if (elAvance) elAvance.innerText = `${avanceVal.toFixed(2).replace('.', ',')}%`;
   if (elRetencion) elRetencion.innerText = `${retencionVal.toFixed(2).replace('.', ',')}%`;

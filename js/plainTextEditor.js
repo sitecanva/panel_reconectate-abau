@@ -107,35 +107,76 @@ Total entrantes vs total sin respuesta: 512/71 (13,87%)
 1 casos Usuario con deuda en otro servicio, pendiente por pago`;
 
 const mantenteExampleTemplateText = `PARÁMETROS GENERALES
-FECHA	03/08/2026 - 07/10/2026
-HORA DE CORTE	07:34 p. m.
+FECHA	03/08/2026 - 20/12/2026
+HORA DE CORTE	11:26 a. m.
 CANAL DE COMUNICACIÓN	Gestión de Llamadas Salientes
-UNIVERSO TOTAL	30.770
-META GLOBAL	4.008	13,02%
-FUERZA DE VENTA ASIGNADA	60
+UNIVERSO TOTAL	6.826
+META GLOBAL	1.365	20,00%
+FUERZA DE VENTA ASIGNADA	39
 
 EFECTIVIDAD
-Avance de Atención	56,21%
-Retención Exitosa	31,94%
+Avance de Atención	61,15%
+Retención Exitosa	31,43%
 
 GESTIÓN - TOTAL
-Sin categoria	24	75,00%
-Exitosa	3	9,38%
-No Exitosa	5	15,63%
-Suma total	32	100,00%
+Pendiente por gestionar	2.652	38,85%
+Exitosa	1.312	19,22%
+No Exitosa	2.862	41,93%
+Suma total	6.826	100,00%
 
 TIPO DE GESTIÓN
-Sin categoria	16	66,67%
-Derivado recuperado (Mantente Conectado)	3	12,50%
-Desconoce el servicio	1	4,17%
-No Contactado	3	12,50%
-Tiene otro operador contratado	1	4,17%
-Suma total	24	100,00%
+Pendiente por gestionar	2.814	41,25%
+No Contactado	1.900	27,85%
+Derivado recuperado (Mantente Conectado)	487	7,14%
+No desea el servicio	279	4,09%
+Retiro del servicio	276	4,05%
+Usuario pasará por la oficina de Cantv	204	2,99%
+Servicio Inactivo	182	2,67%
+Mensaje a tercero	76	1,11%
+O/S RXP	70	1,03%
+Compromiso de pago	70	1,03%
+Sin teléfono de contacto	50	0,73%
+Pendiente aplicación del Plan especial de cobranza	48	0,70%
+No  aceptó ningún plan de negociación	44	0,64%
+Imposibilidad de pago	42	0,62%
+Rellamar	34	0,50%
+Tiene otro operador contratado	29	0,43%
+Se aplicación del Plan especial de cobranza y se recuperó el servicio	29	0,43%
+Desconoce el servicio	28	0,41%
+No desea suministrar información	26	0,38%
+Nunca funcionó	23	0,34%
+Desconoce el servicio facturado (familiar/tercero)	18	0,26%
+Nueva tipicafición	12	0,18%
+Mudanza	10	0,15%
+Inmueble desocupado/Fuera del país	9	0,13%
+solvente	8	0,12%
+Inmueble desocupado	8	0,12%
+Titular fallecido	7	0,10%
+lo pensara	6	0,09%
+se niega a pagar	5	0,07%
+Inmueble con etiqueta roja	5	0,07%
+Inmueble con etiqueta amarilla	4	0,06%
+Confirmación del retiro del servicio	4	0,06%
+usuario pasara por oficina comercial	3	0,04%
+Usuario con deuda en otro servicio, pendiente por pago	3	0,04%
+Servicio Recuperadopor otro Canal	3	0,04%
+Pendiente por fusión de la roseta	1	0,01%
+Pendiente por construcción acometida interna	1	0,01%
+Pendiente por Cable Drop	1	0,01%
+Pasara por la oficina	1	0,01%
+ONT dañado	1	0,01%
+no desea suministrar informacion	1	0,01%
 
 GESTIÓN REGIONAL - TOTAL ASIGNADO/GESTIONADO
-GUAYANA	18	75,00%
-LOS LLANOS	6	25,00%
-Suma total	24	100,00%`;
+ANDES	544	13,03%
+CAPITAL	659	15,79%
+CENTRAL	1.176	28,17%
+GUAYANA	448	10,73%
+LOS ANDES	33	0,79%
+LOS LLANOS	565	13,54%
+OCCIDENTE	200	4,79%
+ORIENTE	549	13,15%
+Suma total	4.174	100,00%`;
 
 function openPlainTextModal() {
   const modal = document.getElementById("plainTextModal");
@@ -515,16 +556,16 @@ function generateMantentePlainTextReport() {
   const mc = ReportState.mantenteConectado;
 
   let text = `PARÁMETROS GENERALES\n`;
-  text += `FECHA\t${mc.startDateDisplay || "03/08/2026 - 07/10/2026"}\n`;
-  text += `HORA DE CORTE\t${mc.timeDisplay || "07:34 p. m."}\n`;
+  text += `FECHA\t${mc.startDateDisplay || "03/08/2026 - 20/12/2026"}\n`;
+  text += `HORA DE CORTE\t${mc.timeDisplay || "11:26 a. m."}\n`;
   text += `CANAL DE COMUNICACIÓN\t${mc.channelDisplay || "Gestión de Llamadas Salientes"}\n`;
-  text += `UNIVERSO TOTAL\t${(mc.universo || 30770).toLocaleString("es-VE")}\n`;
-  text += `META GLOBAL\t${Math.round((mc.universo || 30770) * (mc.metaPct / 100)).toLocaleString("es-VE")}\t${(Math.floor(Number(mc.metaPct) * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}%\n`;
-  text += `TALENTO HUMANO ASIGNADO\t${mc.talentoHumanoAsignado || mc.fuerzaVenta || 70}\n\n`;
+  text += `UNIVERSO TOTAL\t${(mc.universo || 6826).toLocaleString("es-VE")}\n`;
+  text += `META GLOBAL\t${Math.round((mc.universo || 6826) * (mc.metaPct / 100)).toLocaleString("es-VE")}\t${(Math.floor(Number(mc.metaPct) * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}%\n`;
+  text += `TALENTO HUMANO ASIGNADO\t${mc.talentoHumanoAsignado || mc.fuerzaVenta || 39}\n\n`;
 
   text += `EFECTIVIDAD\n`;
-  const avance = Number(mc.avanceAtencion !== undefined ? mc.avanceAtencion : 56.21);
-  const retencion = Number(mc.retencionExitosa !== undefined ? mc.retencionExitosa : 31.94);
+  const avance = Number(mc.avanceAtencion !== undefined ? mc.avanceAtencion : 61.15);
+  const retencion = Number(mc.retencionExitosa !== undefined ? mc.retencionExitosa : 31.43);
   text += `Avance de Atención\t${avance.toFixed(2).replace('.', ',')}%\n`;
   text += `Retención Exitosa\t${retencion.toFixed(2).replace('.', ',')}%\n\n`;
 
@@ -822,8 +863,38 @@ function processPlainTextReport() {
       }
 
       if (norm.startsWith("SUMA TOTAL") || norm.startsWith("TOTAL")) return;
+      if (norm.startsWith("REGION\t") || norm.startsWith("GESTION\tCOUNTA") || norm.startsWith("GESTION \t") || norm.startsWith("TIPO DE GESTION\tCANTIDAD")) return;
 
       const parts = trimmed.split("\t");
+
+      // Parse Mantente Conectado general parameters cleanly
+      if (currentSection === "PARAMETROS") {
+        if (norm.startsWith("FECHA")) {
+          if (parts.length >= 2) ReportState.mantenteConectado.startDateDisplay = parts[1].trim();
+          return;
+        } else if (norm.startsWith("HORA DE CORTE") || norm.startsWith("HORA CORTE")) {
+          if (parts.length >= 2) ReportState.mantenteConectado.timeDisplay = parts[1].trim();
+          return;
+        } else if (norm.startsWith("CANAL")) {
+          if (parts.length >= 2) ReportState.mantenteConectado.channelDisplay = parts[1].trim();
+          return;
+        } else if (norm.includes("UNIVERSO TOTAL")) {
+          const rawVal = parts.length >= 2 ? parts[1].trim().split(/\s+/)[0] : trimmed.split(":").pop().trim().split(/\s+/)[0];
+          const num = parseNum(rawVal);
+          if (num > 0) ReportState.mantenteConectado.universo = num;
+          return;
+        } else if (norm.includes("META GLOBAL")) {
+          const rawVal = parts.length >= 2 ? parts[1].trim().split(/\s+/)[0] : trimmed.split(":").pop().trim().split(/\s+/)[0];
+          const parsedMeta = parseNum(rawVal);
+          const univ = ReportState.mantenteConectado.universo || 6826;
+          if (parsedMeta > 0) {
+            ReportState.mantenteConectado.metaPct = parsedMeta <= 100
+              ? Number(parsedMeta.toFixed(4))
+              : Number(((parsedMeta / univ) * 100).toFixed(4));
+          }
+          return;
+        }
+      }
 
       // Direct check for Efectividad metrics anywhere in Mantente Conectado
       if (norm.includes("TALENTO HUMANO") || norm.includes("FUERZA DE VENTA")) {
@@ -898,7 +969,7 @@ function processPlainTextReport() {
         parsedGestionTotal.push({ name: key, count: val, color });
       } else if (currentSection === "TIPO_GESTION") {
         let color = "#94a3b8";
-        if (key.toLowerCase().includes("derivado") || key.toLowerCase().includes("recuperado")) {
+        if (key.toLowerCase().includes("derivado recuperado")) {
           color = "#66FFFF";
           ReportState.mantenteConectado.recuperados = val;
         } else if (key.toLowerCase().includes("desconoce")) color = "#a855f7";
