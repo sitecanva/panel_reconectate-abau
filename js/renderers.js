@@ -926,7 +926,7 @@ function renderMantenteConectado() {
   const universo = Number(mc.universo) || 6826;
   const metaPct = Number(mc.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
-  const fuerzaVenta = Number(mc.fuerzaVenta) || 39;
+  const fuerzaVenta = Number(mc.fuerzaVenta) || 41;
   const recuperados = Number(mc.recuperados) || 487;
   const conversionPct = metaGlobal > 0 ? (recuperados / metaGlobal) * 100 : 0;
 
@@ -954,7 +954,7 @@ function renderMantenteConectado() {
   if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${fmtMcMetaPct}% Cartera)`;
 
   // Render Talento Humano Asignado & Efectividad KPI Cards
-  const talentoVal = mc.talentoHumanoAsignado || mc.fuerzaVenta || 39;
+  const talentoVal = mc.talentoHumanoAsignado || mc.fuerzaVenta || 41;
   const elTalento = document.getElementById("mcKpiTalentoHumano");
   const elTalentoAgentes = document.getElementById("mcKpiTalentoAgentes");
   if (elTalento) elTalento.innerText = talentoVal.toLocaleString("es-VE");

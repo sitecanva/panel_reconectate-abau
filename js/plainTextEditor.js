@@ -108,11 +108,11 @@ Total entrantes vs total sin respuesta: 512/71 (13,87%)
 
 const mantenteExampleTemplateText = `PARÁMETROS GENERALES
 FECHA	03/08/2026 - 20/12/2026
-HORA DE CORTE	11:26 a. m.
+HORA DE CORTE	11:32 a. m.
 CANAL DE COMUNICACIÓN	Gestión de Llamadas Salientes
 UNIVERSO TOTAL	6.826
 META GLOBAL	1.365	20,00%
-FUERZA DE VENTA ASIGNADA	39
+FUERZA DE VENTA ASIGNADA	41
 
 EFECTIVIDAD
 Avance de Atención	61,15%
@@ -557,11 +557,11 @@ function generateMantentePlainTextReport() {
 
   let text = `PARÁMETROS GENERALES\n`;
   text += `FECHA\t${mc.startDateDisplay || "03/08/2026 - 20/12/2026"}\n`;
-  text += `HORA DE CORTE\t${mc.timeDisplay || "11:26 a. m."}\n`;
+  text += `HORA DE CORTE\t${mc.timeDisplay || "11:32 a. m."}\n`;
   text += `CANAL DE COMUNICACIÓN\t${mc.channelDisplay || "Gestión de Llamadas Salientes"}\n`;
   text += `UNIVERSO TOTAL\t${(mc.universo || 6826).toLocaleString("es-VE")}\n`;
   text += `META GLOBAL\t${Math.round((mc.universo || 6826) * (mc.metaPct / 100)).toLocaleString("es-VE")}\t${(Math.floor(Number(mc.metaPct) * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}%\n`;
-  text += `TALENTO HUMANO ASIGNADO\t${mc.talentoHumanoAsignado || mc.fuerzaVenta || 39}\n\n`;
+  text += `TALENTO HUMANO ASIGNADO\t${mc.talentoHumanoAsignado || mc.fuerzaVenta || 41}\n\n`;
 
   text += `EFECTIVIDAD\n`;
   const avance = Number(mc.avanceAtencion !== undefined ? mc.avanceAtencion : 61.15);

@@ -18,7 +18,7 @@ const defaultState = {
     footerFuenteText: "Colaboración y fuente de datos: Servicios Masivos - Mercados Masivos (VPSS)",
     footerDateDisplay: "20/12/2026"
   },
-  dataVersion: "2026-12-20-sheet-v2",
+  dataVersion: "2026-12-20-auto",
   metrics: {
     universo: 30770,
     metaPct: 13.0257,
@@ -97,13 +97,13 @@ const defaultState = {
   mantenteConectado: {
     universo: 6826,
     metaPct: 20.00,
-    fuerzaVenta: 39,
-    talentoHumanoAsignado: 39,
+    fuerzaVenta: 41,
+    talentoHumanoAsignado: 41,
     recuperados: 487,
     avanceAtencion: 61.15,
     retencionExitosa: 31.43,
     startDateDisplay: "03/08/2026 - 20/12/2026",
-    timeDisplay: "11:26 a. m.",
+    timeDisplay: "11:32 a. m.",
     channelDisplay: "Gestión de Llamadas Salientes",
     gestionTotal: [
       { name: "Pendiente por gestionar", count: 2652, pct: 38.85, color: "#94a3b8" },
@@ -168,7 +168,7 @@ const defaultState = {
 
 // CURRENT WORKING STATE (LOAD FROM LOCALSTORAGE IF AVAILABLE)
 let ReportState = JSON.parse(localStorage.getItem("aba_ultra_report_state")) || JSON.parse(JSON.stringify(defaultState));
-if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-20-sheet-v2") {
+if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-20-auto") {
   ReportState = JSON.parse(JSON.stringify(defaultState));
   localStorage.setItem("aba_ultra_report_state", JSON.stringify(ReportState));
 }
@@ -190,7 +190,7 @@ if (!ReportState.smsMetrics) ReportState.smsMetrics = JSON.parse(JSON.stringify(
 if (!ReportState.mantenteConectado) ReportState.mantenteConectado = JSON.parse(JSON.stringify(defaultState.mantenteConectado));
 if (ReportState.mantenteConectado.avanceAtencion === undefined) ReportState.mantenteConectado.avanceAtencion = 61.15;
 if (ReportState.mantenteConectado.retencionExitosa === undefined) ReportState.mantenteConectado.retencionExitosa = 31.43;
-if (ReportState.mantenteConectado.talentoHumanoAsignado === undefined) ReportState.mantenteConectado.talentoHumanoAsignado = ReportState.mantenteConectado.fuerzaVenta || 39;
+if (ReportState.mantenteConectado.talentoHumanoAsignado === undefined) ReportState.mantenteConectado.talentoHumanoAsignado = ReportState.mantenteConectado.fuerzaVenta || 41;
 if (!ReportState.activeCampaign) ReportState.activeCampaign = "reconectate";
 if (ReportState.metrics && (ReportState.metrics.universo === 20040 || !ReportState.metrics.universo || ReportState.metrics.metaPct > 100 || (ReportState.metrics.universo === 29040 && (ReportState.metrics.metaPct === 20 || ReportState.metrics.metaPct === 32.3933 || ReportState.metrics.metaPct === 13.8017)))) {
   ReportState.metrics.universo = 30770;
