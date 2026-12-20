@@ -334,7 +334,7 @@ function closeAgostoModal() {
 }
 
 function renderAgostoModalData() {
-  const universo = Number(ReportState.metrics.universo) || 29040;
+  const universo = Number(ReportState.metrics.universo) || 30770;
   const metaPct = Number(ReportState.metrics.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
 
@@ -371,7 +371,7 @@ function renderAgostoModalData() {
   if (elConversionPct) elConversionPct.innerText = `${conversionPct.toFixed(2).replace('.', ',')}%`;
   if (elRatio) elRatio.innerText = `(${recCampana.toLocaleString("es-VE")} / ${metaGlobal.toLocaleString("es-VE")})`;
   if (barConversion) barConversion.style.width = `${Math.min(conversionPct, 100).toFixed(2)}%`;
-  if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${metaPct.toFixed(2).replace('.', ',')}% Cartera)`;
+  if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${(Math.floor(metaPct * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}% Cartera)`;
 }
 
 // SEPTIEMBRE RESUMEN MODAL HANDLERS
@@ -405,7 +405,7 @@ function closeSeptiembreModal() {
 }
 
 function renderSeptiembreModalData() {
-  const universo = Number(ReportState.metrics.universo) || 29040;
+  const universo = Number(ReportState.metrics.universo) || 30770;
   const metaPct = Number(ReportState.metrics.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
 
@@ -435,7 +435,7 @@ function renderSeptiembreModalData() {
   if (elConversionPct) elConversionPct.innerText = `${conversionPct.toFixed(2).replace('.', ',')}%`;
   if (elRatio) elRatio.innerText = `(${recCampana.toLocaleString("es-VE")} / ${metaGlobal.toLocaleString("es-VE")})`;
   if (barConversion) barConversion.style.width = `${Math.min(conversionPct, 100).toFixed(2)}%`;
-  if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${metaPct.toFixed(2).replace('.', ',')}% Cartera)`;
+  if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${(Math.floor(metaPct * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}% Cartera)`;
 }
 
 // OCTUBRE RESUMEN MODAL HANDLERS
@@ -469,7 +469,7 @@ function closeOctubreModal() {
 }
 
 function renderOctubreModalData() {
-  const universo = Number(ReportState.metrics.universo) || 29040;
+  const universo = Number(ReportState.metrics.universo) || 30770;
   const metaPct = Number(ReportState.metrics.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
 
@@ -499,7 +499,7 @@ function renderOctubreModalData() {
   if (elConversionPct) elConversionPct.innerText = `${conversionPct.toFixed(2).replace('.', ',')}%`;
   if (elRatio) elRatio.innerText = `(${recCampana.toLocaleString("es-VE")} / ${metaGlobal.toLocaleString("es-VE")})`;
   if (barConversion) barConversion.style.width = `${Math.min(conversionPct, 100).toFixed(2)}%`;
-  if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${metaPct.toFixed(2).replace('.', ',')}% Cartera)`;
+  if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${(Math.floor(metaPct * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}% Cartera)`;
 }
 
 // NOVIEMBRE RESUMEN MODAL HANDLERS
@@ -533,7 +533,7 @@ function closeNoviembreModal() {
 }
 
 function renderNoviembreModalData() {
-  const universo = Number(ReportState.metrics.universo) || 29040;
+  const universo = Number(ReportState.metrics.universo) || 30770;
   const metaPct = Number(ReportState.metrics.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
 
@@ -563,5 +563,5 @@ function renderNoviembreModalData() {
   if (elConversionPct) elConversionPct.innerText = `${conversionPct.toFixed(2).replace('.', ',')}%`;
   if (elRatio) elRatio.innerText = `(${recCampana.toLocaleString("es-VE")} / ${metaGlobal.toLocaleString("es-VE")})`;
   if (barConversion) barConversion.style.width = `${Math.min(conversionPct, 100).toFixed(2)}%`;
-  if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${metaPct.toFixed(2).replace('.', ',')}% Cartera)`;
+  if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${(Math.floor(metaPct * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}% Cartera)`;
 }

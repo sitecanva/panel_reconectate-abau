@@ -4,7 +4,7 @@
 
 let currentPlainTextTab = "llamadas";
 
-const exampleTemplateText = `UNIVERSO TOTAL: 29.040
+const exampleTemplateText = `UNIVERSO TOTAL: 30.770
 META GLOBAL: 4.008
 FUERZA DE VENTA ASIGNADA: 60
 FECHA: 03/08/2026 - 21/08/2026
@@ -110,8 +110,8 @@ const mantenteExampleTemplateText = `PARÁMETROS GENERALES
 FECHA	03/08/2026 - 07/10/2026
 HORA DE CORTE	07:34 p. m.
 CANAL DE COMUNICACIÓN	Gestión de Llamadas Salientes
-UNIVERSO TOTAL	29.040
-META GLOBAL	4.008	13,80%
+UNIVERSO TOTAL	30.770
+META GLOBAL	4.008	13,02%
 FUERZA DE VENTA ASIGNADA	60
 
 EFECTIVIDAD
@@ -240,7 +240,7 @@ function renderConsolidatedMonthsEditor() {
   const listEl = document.getElementById("dynamicMonthsList");
   if (!listEl) return;
 
-  const universo = Number(ReportState.metrics.universo) || 29040;
+  const universo = Number(ReportState.metrics.universo) || 30770;
   const metaPct = Number(ReportState.metrics.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100)); // 4008
 
@@ -355,7 +355,7 @@ function updateMonthCalculationsFromInputs(monthId) {
     ReportState.metrics.recuperadosPreCampanaNoviembre = 0;
   }
 
-  const universo = Number(ReportState.metrics.universo) || 29040;
+  const universo = Number(ReportState.metrics.universo) || 30770;
   const metaPct = Number(ReportState.metrics.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100)); // 4008
 
@@ -439,7 +439,7 @@ function generateConsolidatedPlainText() {
   const textarea = document.getElementById("plainTextContainer");
   if (!textarea || currentPlainTextTab !== 'meses') return;
 
-  const universo = Number(ReportState.metrics.universo) || 29040;
+  const universo = Number(ReportState.metrics.universo) || 30770;
   const metaPct = Number(ReportState.metrics.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
 
@@ -518,8 +518,8 @@ function generateMantentePlainTextReport() {
   text += `FECHA\t${mc.startDateDisplay || "03/08/2026 - 07/10/2026"}\n`;
   text += `HORA DE CORTE\t${mc.timeDisplay || "07:34 p. m."}\n`;
   text += `CANAL DE COMUNICACIÓN\t${mc.channelDisplay || "Gestión de Llamadas Salientes"}\n`;
-  text += `UNIVERSO TOTAL\t${(mc.universo || 29040).toLocaleString("es-VE")}\n`;
-  text += `META GLOBAL\t${Math.round((mc.universo || 29040) * (mc.metaPct / 100)).toLocaleString("es-VE")}\t${Number(mc.metaPct).toFixed(2).replace('.', ',')}%\n`;
+  text += `UNIVERSO TOTAL\t${(mc.universo || 30770).toLocaleString("es-VE")}\n`;
+  text += `META GLOBAL\t${Math.round((mc.universo || 30770) * (mc.metaPct / 100)).toLocaleString("es-VE")}\t${(Math.floor(Number(mc.metaPct) * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}%\n`;
   text += `TALENTO HUMANO ASIGNADO\t${mc.talentoHumanoAsignado || mc.fuerzaVenta || 70}\n\n`;
 
   text += `EFECTIVIDAD\n`;
@@ -631,7 +631,7 @@ FECHA\t${ReportState.texts.startDateDisplay || "03/08/2026 - 02/10/2026"}\t(fech
 HORA DE CORTE\t${ReportState.texts.timeDisplay || "03:59 p.m."}\t(hora se actualiza automáticamente)
 CANAL DE COMUNICACIÓN\t${ReportState.texts.channelDisplay || "Gestión de Llamadas Salientes"}\t
 UNIVERSO TOTAL\t${Number(m.universo).toLocaleString("es-VE")}\t
-META GLOBAL\t${Math.round(Number(m.universo) * (Number(m.metaPct)/100)).toLocaleString("es-VE")}\t${Number(m.metaPct).toFixed(2).replace('.', ',')}%
+META GLOBAL\t${Math.round(Number(m.universo) * (Number(m.metaPct)/100)).toLocaleString("es-VE")}\t${(Math.floor(Number(m.metaPct) * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}%
 FUERZA DE VENTA ASIGNADA\t${m.fuerzaVenta}\t
 \t\t
 HISTÓRICO MENSUAL DE RECUPERACIÓN\t\t
@@ -1136,22 +1136,35 @@ function processPlainTextReport() {
 
     if (currentSection === "GLOBAL" || currentSection === "PARAMETROS GENERALES" || currentSection === "VISTA ACUMULADA") {
       if (normKey.includes("UNIVERSO TOTAL")) {
-        ReportState.metrics.universo = parseNum(valStr);
+        const firstToken = valStr.split(/\t|\s+/)[0].trim();
+        ReportState.metrics.universo = parseNum(firstToken);
       }
       else if (normKey.includes("META GLOBAL")) {
-        const parsedMeta = parseNum(valStr);
-        const univ = ReportState.metrics.universo || 29040;
-        if (parsedMeta > 0) {
-          if (parsedMeta <= 100) {
-            ReportState.metrics.metaPct = Number(parsedMeta.toFixed(4));
-          } else {
-            ReportState.metrics.metaPct = Number(((parsedMeta / univ) * 100).toFixed(4));
+        const tokens = valStr.split(/\t+/).map(t => t.trim()).filter(Boolean);
+        const firstToken = tokens[0] ? tokens[0].split(/\s+/)[0].trim() : "";
+        if (firstToken.includes("%")) {
+          const pctVal = parseFloat(firstToken.replace("%", "").replace(/\./g, "").replace(",", "."));
+          if (!isNaN(pctVal) && pctVal > 0 && pctVal <= 100) {
+            ReportState.metrics.metaPct = Number(pctVal.toFixed(4));
           }
         } else {
-          ReportState.metrics.metaPct = 13.8017;
+          const parsedMeta = parseNum(firstToken);
+          const univ = ReportState.metrics.universo || 30770;
+          if (parsedMeta > 0) {
+            if (parsedMeta <= 100) {
+              ReportState.metrics.metaPct = Number(parsedMeta.toFixed(4));
+            } else {
+              ReportState.metrics.metaPct = Number(((parsedMeta / univ) * 100).toFixed(4));
+            }
+          } else {
+            ReportState.metrics.metaPct = 13.0257;
+          }
         }
       }
-      else if (normKey.includes("FUERZA DE VENTA")) ReportState.metrics.fuerzaVenta = parseNum(valStr);
+      else if (normKey.includes("FUERZA DE VENTA")) {
+        const firstToken = valStr.split(/\t|\s+/)[0].trim();
+        ReportState.metrics.fuerzaVenta = parseNum(firstToken);
+      }
       else if (normKey.includes("FECHA")) {
         const dateRangeMatch = valStr.match(/(\d{2}\/\d{2}\/\d{4})\s*-\s*(\d{2}\/\d{2}\/\d{4})/);
         if (dateRangeMatch) {

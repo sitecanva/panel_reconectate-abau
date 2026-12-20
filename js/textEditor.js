@@ -135,7 +135,7 @@ function closeTextEditorModal() {
 }
 
 function recalculateHitoQuoteInModal() {
-  const universo = Number(ReportState.metrics.universo) || 29040;
+  const universo = Number(ReportState.metrics.universo) || 30770;
   const metaPct = Number(ReportState.metrics.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
   const recCampana = Number(ReportState.metrics.recuperadosEnCampana) || 1279;

@@ -19,8 +19,8 @@ const defaultState = {
     footerDateDisplay: "02/10/2026"
   },
   metrics: {
-    universo: 29040,
-    metaPct: 13.8017,
+    universo: 30770,
+    metaPct: 13.0257,
     fuerzaVenta: 60,
     carteraGestionada: 14168,
     llamadasEfectivas: 6223,
@@ -92,8 +92,8 @@ const defaultState = {
   },
   activeCampaign: "reconectate",
   mantenteConectado: {
-    universo: 29040,
-    metaPct: 13.8017,
+    universo: 30770,
+    metaPct: 13.0257,
     fuerzaVenta: 70,
     talentoHumanoAsignado: 70,
     recuperados: 3,
@@ -146,13 +146,13 @@ if (ReportState.mantenteConectado.avanceAtencion === undefined) ReportState.mant
 if (ReportState.mantenteConectado.retencionExitosa === undefined) ReportState.mantenteConectado.retencionExitosa = 31.94;
 if (ReportState.mantenteConectado.talentoHumanoAsignado === undefined) ReportState.mantenteConectado.talentoHumanoAsignado = ReportState.mantenteConectado.fuerzaVenta || 70;
 if (!ReportState.activeCampaign) ReportState.activeCampaign = "reconectate";
-if (ReportState.metrics && (ReportState.metrics.universo === 20040 || !ReportState.metrics.universo || (ReportState.metrics.universo === 29040 && (ReportState.metrics.metaPct === 20 || ReportState.metrics.metaPct === 32.3933)))) {
-  ReportState.metrics.universo = 29040;
-  ReportState.metrics.metaPct = 13.8017;
+if (ReportState.metrics && (ReportState.metrics.universo === 20040 || !ReportState.metrics.universo || ReportState.metrics.metaPct > 100 || (ReportState.metrics.universo === 29040 && (ReportState.metrics.metaPct === 20 || ReportState.metrics.metaPct === 32.3933 || ReportState.metrics.metaPct === 13.8017)))) {
+  ReportState.metrics.universo = 30770;
+  ReportState.metrics.metaPct = 13.0257;
 }
-if (ReportState.mantenteConectado && (ReportState.mantenteConectado.universo === 20040 || !ReportState.mantenteConectado.universo || (ReportState.mantenteConectado.universo === 29040 && (ReportState.mantenteConectado.metaPct === 20 || ReportState.mantenteConectado.metaPct === 32.3933)))) {
-  ReportState.mantenteConectado.universo = 29040;
-  ReportState.mantenteConectado.metaPct = 13.8017;
+if (ReportState.mantenteConectado && (ReportState.mantenteConectado.universo === 20040 || !ReportState.mantenteConectado.universo || ReportState.mantenteConectado.metaPct > 100 || (ReportState.mantenteConectado.universo === 29040 && (ReportState.mantenteConectado.metaPct === 20 || ReportState.mantenteConectado.metaPct === 32.3933 || ReportState.mantenteConectado.metaPct === 13.8017)))) {
+  ReportState.mantenteConectado.universo = 30770;
+  ReportState.mantenteConectado.metaPct = 13.0257;
 }
 
 // SAVE STATE TO LOCALSTORAGE

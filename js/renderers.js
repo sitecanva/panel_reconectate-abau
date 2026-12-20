@@ -45,9 +45,10 @@ function renderAll() {
   const elMeta = document.getElementById("kpiMeta");
   if (elMeta) elMeta.innerText = metaGlobal.toLocaleString("es-VE");
   const elMetaTitle = document.getElementById("kpiMetaTitle");
-  if (elMetaTitle) elMetaTitle.innerText = `Meta Global (${metaPct.toFixed(2).replace('.', ',')}%)`;
+  const fmtMetaPct = (Math.floor(metaPct * 100 + 1e-9) / 100).toFixed(2).replace('.', ',');
+  if (elMetaTitle) elMetaTitle.innerText = `Meta Global (${fmtMetaPct}%)`;
   const elMetaBadge = document.getElementById("kpiMetaBadge");
-  if (elMetaBadge) elMetaBadge.innerText = `${metaPct.toFixed(2).replace('.', ',')}% Meta`;
+  if (elMetaBadge) elMetaBadge.innerText = `${fmtMetaPct}% Meta`;
   const elFuerzaVenta = document.getElementById("kpiFuerzaVenta");
   if (elFuerzaVenta) elFuerzaVenta.innerText = fuerzaVenta.toString();
   const elStickerFuerzaVenta = document.getElementById("stickerFuerzaVenta");
@@ -225,7 +226,7 @@ function renderResumenCombinedChart() {
   const container = document.getElementById("resumenCombinedChartContainer");
   const cardsGrid = document.getElementById("resumenCardsGrid");
 
-  const universo = Number(ReportState.metrics.universo) || 29040;
+  const universo = Number(ReportState.metrics.universo) || 30770;
   const metaPct = Number(ReportState.metrics.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
 
@@ -421,7 +422,7 @@ function renderMonthlyTrendAnalysis() {
   if (!container) return;
 
   const months = ReportState.months || [];
-  const universo = Number(ReportState.metrics.universo) || 29040;
+  const universo = Number(ReportState.metrics.universo) || 30770;
   const metaPct = Number(ReportState.metrics.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
 
@@ -922,7 +923,7 @@ function renderMantenteConectado() {
   if (!ReportState.mantenteConectado) return;
   const mc = ReportState.mantenteConectado;
 
-  const universo = Number(mc.universo) || 29040;
+  const universo = Number(mc.universo) || 30770;
   const metaPct = Number(mc.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
   const fuerzaVenta = Number(mc.fuerzaVenta) || 60;
@@ -940,16 +941,17 @@ function renderMantenteConectado() {
 
   if (elUniverso) elUniverso.innerText = universo.toLocaleString("es-VE");
   if (elMeta) elMeta.innerText = metaGlobal.toLocaleString("es-VE");
+  const fmtMcMetaPct = (Math.floor(metaPct * 100 + 1e-9) / 100).toFixed(2).replace('.', ',');
   const elMcMetaTitle = document.getElementById("mcKpiMetaTitle");
-  if (elMcMetaTitle) elMcMetaTitle.innerText = `META GLOBAL (${metaPct.toFixed(2).replace('.', ',')}%)`;
+  if (elMcMetaTitle) elMcMetaTitle.innerText = `META GLOBAL (${fmtMcMetaPct}%)`;
   const elMcMetaSubtitle = document.getElementById("mcKpiMetaSubtitle");
-  if (elMcMetaSubtitle) elMcMetaSubtitle.innerText = `${metaPct.toFixed(2).replace('.', ',')}% de Cartera Asignada`;
+  if (elMcMetaSubtitle) elMcMetaSubtitle.innerText = `${fmtMcMetaPct}% de Cartera Asignada`;
   if (elFuerza) elFuerza.innerText = fuerzaVenta.toString();
   if (elRecuperados) elRecuperados.innerText = recuperados.toLocaleString("es-VE");
   if (elRatio) elRatio.innerText = `(${recuperados.toLocaleString("es-VE")} / ${metaGlobal.toLocaleString("es-VE")})`;
   if (elConversionPct) elConversionPct.innerText = `${conversionPct.toFixed(2).replace('.', ',')}%`;
   if (barConversion) barConversion.style.width = `${Math.min(conversionPct, 100).toFixed(2)}%`;
-  if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${metaPct.toFixed(2).replace('.', ',')}% Cartera)`;
+  if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${fmtMcMetaPct}% Cartera)`;
 
   // Render Talento Humano Asignado & Efectividad KPI Cards
   const talentoVal = mc.talentoHumanoAsignado || mc.fuerzaVenta || 70;
@@ -1325,7 +1327,7 @@ function animateCountUp(element, endVal, options = {}) {
 
 function triggerCountUpAnimations() {
   const m = ReportState.metrics;
-  const universo = Number(m.universo) || 29040;
+  const universo = Number(m.universo) || 30770;
   const metaPct = Number(m.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
   const fuerzaVenta = Number(m.fuerzaVenta) || 60;
