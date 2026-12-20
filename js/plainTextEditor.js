@@ -6,41 +6,41 @@ let currentPlainTextTab = "llamadas";
 
 const exampleTemplateText = `UNIVERSO TOTAL: 30.770
 META GLOBAL: 4.008
-FUERZA DE VENTA ASIGNADA: 60
-FECHA: 03/08/2026 - 21/08/2026
+FUERZA DE VENTA ASIGNADA: 70
+FECHA: 03/08/2026 - 20/12/2026
 
-Usuarios contactados	5.418
-Usuarios no contactados	7.629
-Usuarios recuperados acumulados:	1.318
+Usuarios contactados	7.502
+Usuarios no contactados	7.818
+Usuarios recuperados acumulados:	2.343
 Usuarios recuperados precampaña:	39
-Usuarios recuperados en campaña	1.279
-Inmueble con etiqueta roja	783
-No desea el servicio	1.203
-Mensaje a tercero	225
-lo pensara	192
-Tiene otro operador contratado	423
-Cartera gestionada	13.047
-Ingresos Acumulados USD:	30.697
-Ingresos Acumulados Bs:	26.047.810
+Usuarios recuperados en campaña	2.304
+Inmueble con etiqueta roja	758
+No desea el servicio	1.643
+Mensaje a tercero	228
+lo pensara	221
+Tiene otro operador contratado	502
+Cartera gestionada	15.320
+Ingresos Acumulados USD:	53.852
+Ingresos Acumulados Bs:	49.886.296
 Ingresos Pre-Campaña USD:	975
 Ingresos Pre-Campaña Bs:	720.191
-Usuarios recuperados septiembre:	294
+Usuarios recuperados septiembre:	523
 [GESTIÓN REGIONAL]	
-Capital	8.986 
-Los Llanos	1.687 
-Oriente	1.690 
-Guayana	440 
-Occidente	438 
-Andes	550 
-Central	217 
+Capital	12.755
+Los Llanos	2.259
+Oriente	2.296
+Guayana	902
+Occidente	728
+Andes	793
+Central	974
 [APORTE REGIONAL AL CUMPLIMIENTO DE LA META]	
-Capital	741 
-Los Llanos	209 
-Oriente	134 
-Guayana	78 
-Occidente	61 
-Andes	45 
-Central	19 
+Capital	1.504
+Los Llanos	254
+Oriente	448
+Guayana	209
+Occidente	117
+Andes	95
+Central	86
 
 [APROVISIONADO OFFLINE]
 Capital: 66
@@ -599,31 +599,31 @@ function generatePlainTextReport() {
   const r = ReportState.regions;
   ensureMonthsData();
 
-  const ag = ReportState.months.find(item => item.id === 'agosto') || { enCampana: 936, preCampana: 39 };
-  const sp = ReportState.months.find(item => item.id === 'septiembre') || { enCampana: 484, preCampana: 0 };
-  const oc = ReportState.months.find(item => item.id === 'octubre') || { enCampana: 7, preCampana: 0 };
-  const nv = ReportState.months.find(item => item.id === 'noviembre') || { enCampana: 0, preCampana: 0 };
+  const ag = ReportState.months.find(item => item.id === 'agosto') || { enCampana: 934, preCampana: 39 };
+  const sp = ReportState.months.find(item => item.id === 'septiembre') || { enCampana: 523, preCampana: 0 };
+  const oc = ReportState.months.find(item => item.id === 'octubre') || { enCampana: 384, preCampana: 0 };
+  const nv = ReportState.months.find(item => item.id === 'noviembre') || { enCampana: 474, preCampana: 0 };
 
   const agTot = (Number(ag.enCampana) || 0) + (Number(ag.preCampana) || 0);
   const spTot = (Number(sp.enCampana) || 0) + (Number(sp.preCampana) || 0);
   const ocTot = (Number(oc.enCampana) || 0) + (Number(oc.preCampana) || 0);
   const nvTot = (Number(nv.enCampana) || 0) + (Number(nv.preCampana) || 0);
 
-  const recCampana = Number(m.recuperadosEnCampana) || 1427;
+  const recCampana = Number(m.recuperadosEnCampana) || 2304;
   const recPre = Number(m.recuperadosPreCampana) || 39;
   const recTotal = recCampana + recPre;
 
-  const ingCampanaUSD = Number(m.ingresosEnCampanaUSD) || 31349;
+  const ingCampanaUSD = Number(m.ingresosEnCampanaUSD) || 53852;
   const ingPreUSD = Number(m.ingresosPreCampanaUSD) || 975;
   const ingTotalUSD = ingCampanaUSD + ingPreUSD;
-  const tasa = Number(m.tasaCambio) || 866.56;
+  const tasa = Number(m.tasaCambio) || 926.36;
 
-  const ingCampanaBs = Math.round(ingCampanaUSD * tasa);
-  const ingPreBs = Math.round(ingPreUSD * tasa);
-  const ingTotalBs = Math.round(ingTotalUSD * tasa);
+  const ingCampanaBs = Number(m.ingresosEnCampanaBs) || Math.round(ingCampanaUSD * tasa);
+  const ingPreBs = Number(m.ingresosPreCampanaBs) || Math.round(ingPreUSD * tasa);
+  const ingTotalBs = ingCampanaBs + ingPreBs;
 
-  const efec = Number(m.llamadasEfectivas) || 6223;
-  const gest = Number(m.carteraGestionada) || 14168;
+  const efec = Number(m.llamadasEfectivas) || 7502;
+  const gest = Number(m.carteraGestionada) || 15320;
   const noEfec = Math.max(gest - efec, 0);
 
   let text = `PARÁMETROS GENERALES\t\t

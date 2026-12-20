@@ -9,51 +9,54 @@ const defaultState = {
     subHeaderText: "REPORTE DE RENDIMIENTO",
     campaignSubTitleVal: "CAMPAÑA RECONÉCTATE CON ABA ULTRA",
     mainTitleHeader: "REPORTE EJECUTIVO GESTIÓN Y RECUPERACIÓN",
-    startDateDisplay: "03/08/2026 - 02/10/2026",
-    timeDisplay: "03:59 p.m.",
+    startDateDisplay: "03/08/2026 - 20/12/2026",
+    timeDisplay: "07:00 a. m.",
     channelDisplay: "Gestión de Llamadas Salientes",
     footerImpulsoPrefix: "IMPULSO:",
     footerTitleText: "INFOGRAFÍA EJECUTIVA - ABA ULTRA",
     footerElaboradoText: "Elaborado por: Mercadeo Hogares - Mercados Masivos (VPSS)",
     footerFuenteText: "Colaboración y fuente de datos: Servicios Masivos - Mercados Masivos (VPSS)",
-    footerDateDisplay: "02/10/2026"
+    footerDateDisplay: "20/12/2026"
   },
+  dataVersion: "2026-12-20-sheet",
   metrics: {
     universo: 30770,
     metaPct: 13.0257,
-    fuerzaVenta: 60,
-    carteraGestionada: 14168,
-    llamadasEfectivas: 6223,
-    recuperadosEnCampana: 1427,
+    fuerzaVenta: 70,
+    carteraGestionada: 15320,
+    llamadasEfectivas: 7502,
+    recuperadosEnCampana: 2304,
     recuperadosPreCampana: 39,
-    recuperadosEnCampanaAgosto: 936,
+    recuperadosEnCampanaAgosto: 934,
     recuperadosPreCampanaAgosto: 39,
-    recuperadosEnCampanaSeptiembre: 484,
+    recuperadosEnCampanaSeptiembre: 523,
     recuperadosPreCampanaSeptiembre: 0,
-    recuperadosEnCampanaOctubre: 7,
+    recuperadosEnCampanaOctubre: 384,
     recuperadosPreCampanaOctubre: 0,
-    recuperadosEnCampanaNoviembre: 0,
+    recuperadosEnCampanaNoviembre: 474,
     recuperadosPreCampanaNoviembre: 0,
-    ingresosEnCampanaUSD: 31349,
+    ingresosEnCampanaUSD: 53852,
     ingresosPreCampanaUSD: 975,
-    tasaCambio: 866.56 // Bs por USD (27.165.789 / 31.349)
+    ingresosEnCampanaBs: 49886296,
+    ingresosPreCampanaBs: 720191,
+    tasaCambio: 926.36 // Bs por USD (49.886.296 / 53.852)
   },
   tipificaciones: [
-    { name: "RECUPERADOS EN CAMPAÑA", count: 1427 },
-    { name: "NO DESEA EL SERVICIO", count: 1518 },
-    { name: "INMUEBLE CON ETIQUETA ROJA", count: 777 },
-    { name: "TIENE OTRO OPERADOR CONTRATADO", count: 487 },
-    { name: "MENSAJE A TERCERO", count: 232 },
-    { name: "LO PENSARÁ", count: 199 }
+    { name: "RECUPERADOS EN CAMPAÑA", count: 2304 },
+    { name: "NO DESEA EL SERVICIO", count: 1643 },
+    { name: "INMUEBLE CON ETIQUETA ROJA", count: 758 },
+    { name: "TIENE OTRO OPERADOR CONTRATADO", count: 502 },
+    { name: "MENSAJE A TERCERO", count: 228 },
+    { name: "LO PENSARÁ", count: 221 }
   ],
   regions: [
-    { name: "Capital", recuperados: 855, gestionados: 9526, offline: 66 },
-    { name: "Los Llanos", recuperados: 249, gestionados: 1707, offline: 15 },
-    { name: "Oriente", recuperados: 169, gestionados: 1848, offline: 10 },
-    { name: "Guayana", recuperados: 101, gestionados: 497, offline: 2 },
-    { name: "Occidente", recuperados: 70, gestionados: 470, offline: 3 },
-    { name: "Andes", recuperados: 57, gestionados: 551, offline: 2 },
-    { name: "Central", recuperados: 24, gestionados: 224, offline: 0 }
+    { name: "Capital", recuperados: 1504, gestionados: 12755, offline: 54 },
+    { name: "Los Llanos", recuperados: 254, gestionados: 2259, offline: 1 },
+    { name: "Oriente", recuperados: 448, gestionados: 2296, offline: 3 },
+    { name: "Guayana", recuperados: 209, gestionados: 902, offline: 1 },
+    { name: "Occidente", recuperados: 117, gestionados: 728, offline: 1 },
+    { name: "Andes", recuperados: 95, gestionados: 793, offline: 0 },
+    { name: "Central", recuperados: 86, gestionados: 974, offline: 0 }
   ],
   casosTotalCount: 512,
   casosSinRespuesta: [
@@ -123,8 +126,9 @@ const defaultState = {
 
 // CURRENT WORKING STATE (LOAD FROM LOCALSTORAGE IF AVAILABLE)
 let ReportState = JSON.parse(localStorage.getItem("aba_ultra_report_state")) || JSON.parse(JSON.stringify(defaultState));
-if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000) {
+if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-20-sheet") {
   ReportState = JSON.parse(JSON.stringify(defaultState));
+  localStorage.setItem("aba_ultra_report_state", JSON.stringify(ReportState));
 }
 if (ReportState.metrics.recuperadosEnCampanaAgosto === undefined) ReportState.metrics.recuperadosEnCampanaAgosto = 936;
 if (ReportState.metrics.recuperadosPreCampanaAgosto === undefined) ReportState.metrics.recuperadosPreCampanaAgosto = 39;
@@ -203,10 +207,10 @@ function updateSystemDateAndTime() {
 function ensureMonthsData() {
   if (!ReportState.months || !Array.isArray(ReportState.months) || ReportState.months.length === 0) {
     ReportState.months = [
-      { id: "agosto", name: "Agosto", enCampana: ReportState.metrics.recuperadosEnCampanaAgosto !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaAgosto) : 936, preCampana: ReportState.metrics.recuperadosPreCampanaAgosto !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaAgosto) : 39, color: "#66FFFF" },
-      { id: "septiembre", name: "Septiembre", enCampana: ReportState.metrics.recuperadosEnCampanaSeptiembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaSeptiembre) : 484, preCampana: ReportState.metrics.recuperadosPreCampanaSeptiembre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaSeptiembre) : 0, color: "#FF00A8" },
-      { id: "octubre", name: "Octubre", enCampana: ReportState.metrics.recuperadosEnCampanaOctubre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaOctubre) : 7, preCampana: ReportState.metrics.recuperadosPreCampanaOctubre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaOctubre) : 0, color: "#FFED00" },
-      { id: "noviembre", name: "Noviembre", enCampana: ReportState.metrics.recuperadosEnCampanaNoviembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaNoviembre) : 0, preCampana: 0, color: "#00bfa5" }
+      { id: "agosto", name: "Agosto", enCampana: ReportState.metrics.recuperadosEnCampanaAgosto !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaAgosto) : 934, preCampana: ReportState.metrics.recuperadosPreCampanaAgosto !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaAgosto) : 39, color: "#66FFFF" },
+      { id: "septiembre", name: "Septiembre", enCampana: ReportState.metrics.recuperadosEnCampanaSeptiembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaSeptiembre) : 523, preCampana: ReportState.metrics.recuperadosPreCampanaSeptiembre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaSeptiembre) : 0, color: "#FF00A8" },
+      { id: "octubre", name: "Octubre", enCampana: ReportState.metrics.recuperadosEnCampanaOctubre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaOctubre) : 384, preCampana: ReportState.metrics.recuperadosPreCampanaOctubre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaOctubre) : 0, color: "#FFED00" },
+      { id: "noviembre", name: "Noviembre", enCampana: ReportState.metrics.recuperadosEnCampanaNoviembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaNoviembre) : 474, preCampana: ReportState.metrics.recuperadosPreCampanaNoviembre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaNoviembre) : 0, color: "#00bfa5" }
     ];
   } else {
     if (!ReportState.months.some(m => m.id === "noviembre")) {
