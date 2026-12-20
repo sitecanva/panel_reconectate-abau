@@ -10,7 +10,7 @@ const defaultState = {
     campaignSubTitleVal: "CAMPAÑA RECONÉCTATE CON ABA ULTRA",
     mainTitleHeader: "REPORTE EJECUTIVO GESTIÓN Y RECUPERACIÓN",
     startDateDisplay: "03/08/2026 - 20/12/2026",
-    timeDisplay: "07:00 a. m.",
+    timeDisplay: "05:00 p. m.",
     channelDisplay: "Gestión de Llamadas Salientes",
     footerImpulsoPrefix: "IMPULSO:",
     footerTitleText: "INFOGRAFÍA EJECUTIVA - ABA ULTRA",
@@ -18,7 +18,7 @@ const defaultState = {
     footerFuenteText: "Colaboración y fuente de datos: Servicios Masivos - Mercados Masivos (VPSS)",
     footerDateDisplay: "20/12/2026"
   },
-  dataVersion: "2026-12-20-auto",
+  dataVersion: "2026-12-20-auto-v2",
   metrics: {
     universo: 30770,
     metaPct: 13.0257,
@@ -103,7 +103,7 @@ const defaultState = {
     avanceAtencion: 61.15,
     retencionExitosa: 31.43,
     startDateDisplay: "03/08/2026 - 20/12/2026",
-    timeDisplay: "11:32 a. m.",
+    timeDisplay: "06:00 p. m.",
     channelDisplay: "Gestión de Llamadas Salientes",
     gestionTotal: [
       { name: "Pendiente por gestionar", count: 2652, pct: 38.85, color: "#94a3b8" },
@@ -168,7 +168,7 @@ const defaultState = {
 
 // CURRENT WORKING STATE (LOAD FROM LOCALSTORAGE IF AVAILABLE)
 let ReportState = JSON.parse(localStorage.getItem("aba_ultra_report_state")) || JSON.parse(JSON.stringify(defaultState));
-if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-20-auto") {
+if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-20-auto-v2") {
   ReportState = JSON.parse(JSON.stringify(defaultState));
   localStorage.setItem("aba_ultra_report_state", JSON.stringify(ReportState));
 }

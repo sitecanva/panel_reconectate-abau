@@ -8,6 +8,8 @@ const exampleTemplateText = `UNIVERSO TOTAL: 30.770
 META GLOBAL: 4.008
 FUERZA DE VENTA ASIGNADA: 70
 FECHA: 03/08/2026 - 20/12/2026
+HORA DE CORTE: 05:00 p. m.
+CANAL DE COMUNICACIÓN: Gestión de Llamadas Salientes
 
 Usuarios contactados	7.502
 Usuarios no contactados	7.818
@@ -43,11 +45,13 @@ Andes	95
 Central	86
 
 [APROVISIONADO OFFLINE]
-Capital: 66
-Los Llanos: 9
-Oriente: 8
-Guayana: 2
-Central: 1
+Capital: 54
+Los Llanos: 1
+Oriente: 3
+Guayana: 1
+Occidente: 1
+Andes: 0
+Central: 0
 
 [RESUMEN DE CASOS ENTRANTES SIN RESPUESTAS]
 Total entrantes vs total sin respuesta: 512/167 (32,62%)
@@ -108,7 +112,7 @@ Total entrantes vs total sin respuesta: 512/71 (13,87%)
 
 const mantenteExampleTemplateText = `PARÁMETROS GENERALES
 FECHA	03/08/2026 - 20/12/2026
-HORA DE CORTE	11:32 a. m.
+HORA DE CORTE	06:00 p. m.
 CANAL DE COMUNICACIÓN	Gestión de Llamadas Salientes
 UNIVERSO TOTAL	6.826
 META GLOBAL	1.365	20,00%
@@ -557,7 +561,7 @@ function generateMantentePlainTextReport() {
 
   let text = `PARÁMETROS GENERALES\n`;
   text += `FECHA\t${mc.startDateDisplay || "03/08/2026 - 20/12/2026"}\n`;
-  text += `HORA DE CORTE\t${mc.timeDisplay || "11:32 a. m."}\n`;
+  text += `HORA DE CORTE\t${mc.timeDisplay || "06:00 p. m."}\n`;
   text += `CANAL DE COMUNICACIÓN\t${mc.channelDisplay || "Gestión de Llamadas Salientes"}\n`;
   text += `UNIVERSO TOTAL\t${(mc.universo || 6826).toLocaleString("es-VE")}\n`;
   text += `META GLOBAL\t${Math.round((mc.universo || 6826) * (mc.metaPct / 100)).toLocaleString("es-VE")}\t${(Math.floor(Number(mc.metaPct) * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}%\n`;
@@ -668,8 +672,8 @@ function generatePlainTextReport() {
   const noEfec = Math.max(gest - efec, 0);
 
   let text = `PARÁMETROS GENERALES\t\t
-FECHA\t${ReportState.texts.startDateDisplay || "03/08/2026 - 02/10/2026"}\t(fecha fin se actualiza automáticamente)
-HORA DE CORTE\t${ReportState.texts.timeDisplay || "03:59 p.m."}\t(hora se actualiza automáticamente)
+FECHA\t${ReportState.texts.startDateDisplay || "03/08/2026 - 20/12/2026"}\t(fecha fin se actualiza automáticamente)
+HORA DE CORTE\t${ReportState.texts.timeDisplay || "05:00 p. m."}\t(hora se actualiza automáticamente)
 CANAL DE COMUNICACIÓN\t${ReportState.texts.channelDisplay || "Gestión de Llamadas Salientes"}\t
 UNIVERSO TOTAL\t${Number(m.universo).toLocaleString("es-VE")}\t
 META GLOBAL\t${Math.round(Number(m.universo) * (Number(m.metaPct)/100)).toLocaleString("es-VE")}\t${(Math.floor(Number(m.metaPct) * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}%
@@ -693,11 +697,11 @@ Usuarios recuperados precampaña\t${recPre.toLocaleString("es-VE")}\t
 \t\t
 TIPIFICACIONES DE CONTACTO\t\t
 Recuperados en campaña\t${(t[0]?.count || recCampana).toLocaleString("es-VE")}\t
-No desea el servicio\t${(t[1]?.count || 1299).toLocaleString("es-VE")}\t
-Inmueble con etiqueta roja\t${(t[2]?.count || 777).toLocaleString("es-VE")}\t
-Tiene otro operador contratado\t${(t[3]?.count || 442).toLocaleString("es-VE")}\t
-Mensaje a tercero\t${(t[4]?.count || 232).toLocaleString("es-VE")}\t
-Lo pensará\t${(t[5]?.count || 199).toLocaleString("es-VE")}\t
+No desea el servicio\t${(t[1]?.count || 1643).toLocaleString("es-VE")}\t
+Inmueble con etiqueta roja\t${(t[2]?.count || 758).toLocaleString("es-VE")}\t
+Tiene otro operador contratado\t${(t[3]?.count || 502).toLocaleString("es-VE")}\t
+Mensaje a tercero\t${(t[4]?.count || 228).toLocaleString("es-VE")}\t
+Lo pensará\t${(t[5]?.count || 221).toLocaleString("es-VE")}\t
 \t\t
 INGRESOS ESTIMADOS\t\t
 Ingresos Campaña USD\t$${ingCampanaUSD.toLocaleString("es-VE")}\tUSD

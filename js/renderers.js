@@ -1366,8 +1366,8 @@ function triggerCountUpAnimations() {
 
   if (ReportState.mantenteConectado) {
     const mc = ReportState.mantenteConectado;
-    const avanceVal = mc.avanceAtencion !== undefined ? Number(mc.avanceAtencion) : 56.21;
-    const retencionVal = mc.retencionExitosa !== undefined ? Number(mc.retencionExitosa) : 31.94;
+    const avanceVal = mc.avanceAtencion !== undefined ? Number(mc.avanceAtencion) : 61.15;
+    const retencionVal = mc.retencionExitosa !== undefined ? Number(mc.retencionExitosa) : 31.43;
     animateCountUp(document.getElementById("mcKpiAvanceAtencion"), avanceVal, { isPercent: true });
     animateCountUp(document.getElementById("mcKpiRetencionExitosa"), retencionVal, { isPercent: true });
   }
