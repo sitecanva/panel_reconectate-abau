@@ -376,7 +376,7 @@ function updateMonthCalculationsFromInputs(monthId) {
   const inpPre = document.getElementById(`inpMonthPreCampana_${monthId}`);
 
   const enCampana = Number(inpEn?.value) || 0;
-  const preCampana = (monthId === 'septiembre' || monthId === 'octubre' || monthId === 'noviembre') ? 0 : (Number(inpPre?.value) || 0);
+  const preCampana = (monthId === 'septiembre' || monthId === 'octubre' || monthId === 'noviembre' || monthId === 'diciembre') ? 0 : (Number(inpPre?.value) || 0);
   const total = enCampana + preCampana;
 
   const m = ReportState.months.find(item => item.id === monthId);
@@ -398,6 +398,9 @@ function updateMonthCalculationsFromInputs(monthId) {
   } else if (monthId === 'noviembre') {
     ReportState.metrics.recuperadosEnCampanaNoviembre = enCampana;
     ReportState.metrics.recuperadosPreCampanaNoviembre = 0;
+  } else if (monthId === 'diciembre') {
+    ReportState.metrics.recuperadosEnCampanaDiciembre = enCampana;
+    ReportState.metrics.recuperadosPreCampanaDiciembre = 0;
   }
 
   const universo = Number(ReportState.metrics.universo) || 30770;
@@ -409,7 +412,7 @@ function updateMonthCalculationsFromInputs(monthId) {
   const pctMeta = metaGlobal > 0 ? ((enCampana / metaGlobal) * 100).toFixed(2).replace('.', ',') : "0,00";
   const ratioMeta = `(${enCampana.toLocaleString("es-VE")} / ${metaGlobal.toLocaleString("es-VE")})`;
 
-  const isNoPreCampana = (monthId === 'septiembre' || monthId === 'octubre' || monthId === 'noviembre');
+  const isNoPreCampana = (monthId === 'septiembre' || monthId === 'octubre' || monthId === 'noviembre' || monthId === 'diciembre');
   const breakdownText = isNoPreCampana
     ? ` (En campaña: ${enCampana.toLocaleString("es-VE")} usu. - ${pctEnCampana}%)`
     : ` (En campaña: ${enCampana.toLocaleString("es-VE")} usu. - ${pctEnCampana}% | Pre - campaña: ${preCampana.toLocaleString("es-VE")} usu. - ${pctPreCampana}%)`;
@@ -498,7 +501,7 @@ function generateConsolidatedPlainText() {
 
     txt += `[RESUMEN CIERRE ${m.name.toUpperCase()}]\n`;
     txt += `En campaña: ${enCampana}\n`;
-    if (m.id !== 'septiembre' && m.id !== 'octubre' && m.id !== 'noviembre') {
+    if (m.id !== 'septiembre' && m.id !== 'octubre' && m.id !== 'noviembre' && m.id !== 'diciembre') {
       txt += `Pre - campaña: ${preCampana}\n`;
     }
     txt += `Total Recuperados: Actualizado a ${total} activos / navegando.\n`;
@@ -648,6 +651,7 @@ function generatePlainTextReport() {
   const sp = ReportState.months.find(item => item.id === 'septiembre') || { enCampana: 523, preCampana: 0 };
   const oc = ReportState.months.find(item => item.id === 'octubre') || { enCampana: 384, preCampana: 0 };
   const nv = ReportState.months.find(item => item.id === 'noviembre') || { enCampana: 474, preCampana: 0 };
+  const dc = ReportState.months.find(item => item.id === 'diciembre') || { enCampana: 237, preCampana: 0 };
 
   const agTot = (Number(ag.enCampana) || 0) + (Number(ag.preCampana) || 0);
   const spTot = (Number(sp.enCampana) || 0) + (Number(sp.preCampana) || 0);
@@ -686,6 +690,7 @@ Cierre Agosto Total\t${agTot.toLocaleString("es-VE")}\t
 Cierre Septiembre En Campaña\t${Number(sp.enCampana).toLocaleString("es-VE")}\t
 Cierre Octubre En Campaña\t${Number(oc.enCampana).toLocaleString("es-VE")}\t
 Cierre Noviembre En Campaña\t${Number(nv.enCampana).toLocaleString("es-VE")}\t
+Cierre Diciembre En Campaña\t${Number(dc.enCampana).toLocaleString("es-VE")}\t
 \t\t
 VISTA ACUMULADA - GESTIÓN SALIENTE\t\t
 Cartera gestionada\t${gest.toLocaleString("es-VE")}\t
@@ -785,7 +790,7 @@ function processPlainTextReport() {
           }
 
           if (mEn) existingMonth.enCampana = Number(mEn[1]);
-          if (monthId === 'septiembre' || monthId === 'octubre' || monthId === 'noviembre') {
+          if (monthId === 'septiembre' || monthId === 'octubre' || monthId === 'noviembre' || monthId === 'diciembre') {
             existingMonth.preCampana = 0;
           } else if (mPre) {
             existingMonth.preCampana = Number(mPre[1]);
@@ -803,6 +808,9 @@ function processPlainTextReport() {
           } else if (monthId === 'noviembre') {
             ReportState.metrics.recuperadosEnCampanaNoviembre = existingMonth.enCampana;
             ReportState.metrics.recuperadosPreCampanaNoviembre = 0;
+          } else if (monthId === 'diciembre') {
+            ReportState.metrics.recuperadosEnCampanaDiciembre = existingMonth.enCampana;
+            ReportState.metrics.recuperadosPreCampanaDiciembre = 0;
           }
         }
       }
@@ -1349,6 +1357,19 @@ function processPlainTextReport() {
         if (nvMonth) {
           nvMonth.enCampana = valTot;
           nvMonth.preCampana = 0;
+        }
+      } else if (normKey.includes("CIERRE DICIEMBRE EN CAMPANA")) {
+        const val = parseNum(valStr);
+        ReportState.metrics.recuperadosEnCampanaDiciembre = val;
+        const dcMonth = ReportState.months.find(m => m.id === 'diciembre');
+        if (dcMonth) dcMonth.enCampana = val;
+      } else if (normKey.includes("CIERRE DICIEMBRE TOTAL")) {
+        const valTot = parseNum(valStr);
+        ReportState.metrics.recuperadosEnCampanaDiciembre = valTot;
+        const dcMonth = ReportState.months.find(m => m.id === 'diciembre');
+        if (dcMonth) {
+          dcMonth.enCampana = valTot;
+          dcMonth.preCampana = 0;
         }
       }
 

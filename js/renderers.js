@@ -170,6 +170,7 @@ function renderAll() {
   if (typeof renderSeptiembreModalData === 'function') renderSeptiembreModalData();
   if (typeof renderOctubreModalData === 'function') renderOctubreModalData();
   if (typeof renderNoviembreModalData === 'function') renderNoviembreModalData();
+  if (typeof renderDiciembreModalData === 'function') renderDiciembreModalData();
   if (typeof renderSMSData === 'function') renderSMSData();
   if (typeof initChartScrollAnimations === 'function') {
     setTimeout(initChartScrollAnimations, 60);
@@ -447,7 +448,8 @@ function renderMonthlyTrendAnalysis() {
   const m1 = monthStats[0] || { name: "Agosto", total: 975, pctMeta: 24.33 };
   const m2 = monthStats[1] || { name: "Septiembre", total: 484, pctMeta: 12.08 };
   const m3 = monthStats[2] || { name: "Octubre", total: 46, pctMeta: 1.15 };
-  const m4 = monthStats[3] || { name: "Noviembre", total: 0, pctMeta: 0.00 };
+  const m4 = monthStats[3] || { name: "Noviembre", total: 474, pctMeta: 11.83 };
+  const m5 = monthStats[4] || { name: "Diciembre", total: 237, pctMeta: 5.91 };
 
   const peakRate = (maxMonth && typeof maxMonth.pctMeta === 'number')
     ? maxMonth.pctMeta
@@ -471,7 +473,7 @@ function renderMonthlyTrendAnalysis() {
           <i class="fa-solid fa-chart-line"></i> Comportamiento y Proyección de Tendencia
         </span>
         <p class="text-[11.5px] text-slate-300 leading-relaxed font-medium">
-          Posterior a la fase expansiva, la curva muestra una tendencia de maduración hacia la estabilización de cartera: ${m2.name} sostuvo <strong class="text-white">${m2.total.toLocaleString("es-VE")} usu.</strong> (${m2.pctMeta.toFixed(2).replace('.', ',')}%), mientras que ${m3.name} (${m3.total.toLocaleString("es-VE")} usu.) y ${m4.name} (${m4.total.toLocaleString("es-VE")} usu.) representan etapas de mantenimiento y recuperación residual. El acumulado general suma <strong class="text-white font-black">${totalRecuperadosTodos.toLocaleString("es-VE")} usuarios</strong> (<strong class="text-[#c084fc] font-black">${cumulativeRate.toFixed(2).replace('.', ',')}%</strong> frente a la meta global de ${metaGlobal.toLocaleString("es-VE")} usu.).
+          Posterior a la fase expansiva, la curva muestra una tendencia de maduración hacia la estabilización de cartera: ${m2.name} sostuvo <strong class="text-white">${m2.total.toLocaleString("es-VE")} usu.</strong> (${m2.pctMeta.toFixed(2).replace('.', ',')}%), mientras que ${m3.name} (${m3.total.toLocaleString("es-VE")} usu.), ${m4.name} (${m4.total.toLocaleString("es-VE")} usu.) y ${m5.name} (${m5.total.toLocaleString("es-VE")} usu.) representan etapas de mantenimiento y recuperación sostenida. El acumulado general suma <strong class="text-white font-black">${totalRecuperadosTodos.toLocaleString("es-VE")} usuarios</strong> (<strong class="text-[#c084fc] font-black">${cumulativeRate.toFixed(2).replace('.', ',')}%</strong> frente a la meta global de ${metaGlobal.toLocaleString("es-VE")} usu.).
         </p>
       </div>
     </div>

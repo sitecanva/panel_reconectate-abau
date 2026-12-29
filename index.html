@@ -800,6 +800,121 @@
         </div>
     </div>
 
+    <!-- RESUMEN CIERRE DICIEMBRE MODAL - REPLICA EXACTA Y DINÁMICA -->
+    <div id="diciembreModalBackdrop" onclick="closeDiciembreModal()" class="fixed inset-0 bg-black/75 backdrop-blur-md z-[110] hidden opacity-0 transition-opacity duration-300"></div>
+
+    <div id="diciembreModal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-[480px] bg-[#020b1f] border-2 border-[#38bdf8]/40 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.9)] z-[120] hidden flex-col overflow-hidden transition-all duration-300 text-white font-sans no-print">
+        
+        <!-- MODAL HEADER -->
+        <div class="px-5 py-4 border-b border-white/10 flex justify-between items-start bg-[#041233]/90">
+            <div class="flex flex-col gap-1.5">
+                <div class="flex items-center gap-2">
+                    <span class="px-3 py-0.5 rounded-full border border-[#38bdf8] text-[#38bdf8] text-[10px] font-black uppercase tracking-wider bg-[#38bdf8]/10 shadow-[0_0_15px_rgba(56,189,248,0.3)]">
+                        <i class="fa-regular fa-calendar-check mr-1"></i> CIERRE 31 DICIEMBRE
+                    </span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">CONSOLIDADO FINAL</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-white uppercase tracking-tight flex items-center gap-2">
+                    <i class="fa-solid fa-flag text-[#38bdf8]"></i> RESUMEN CIERRE DICIEMBRE
+                </h3>
+            </div>
+            <button onclick="closeDiciembreModal()" type="button" class="text-slate-400 hover:text-white transition p-1 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- MODAL BODY -->
+        <div class="p-5 flex flex-col gap-4 bg-[#020b1f] overflow-y-auto">
+
+            <!-- TARJETA 1: USUARIOS RECUPERADOS CIERRE DICIEMBRE -->
+            <div class="glass-card-inner p-4 sm:p-5 rounded-2xl border border-[#38bdf8]/40 shadow-[0_0_15px_rgba(56,189,248,0.3)] bg-gradient-to-b from-[#081c47]/90 to-[#020b1f]/95 flex flex-col gap-3 relative overflow-hidden">
+                <div class="flex justify-between items-start">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-extrabold text-slate-300 uppercase tracking-wider">USUARIOS RECUPERADOS</span>
+                        <span class="text-xs font-black text-[#38bdf8] uppercase tracking-wide">CIERRE DICIEMBRE</span>
+                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-[#38bdf8]/15 border border-[#38bdf8]/50 text-[#38bdf8] flex items-center justify-center text-base shadow-[0_0_15px_rgba(56,189,248,0.3)] shrink-0">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                </div>
+
+                <div class="flex items-baseline gap-2 mt-1">
+                    <span class="text-3xl sm:text-4xl font-black text-white tracking-tight" id="dicRecTotal">237</span>
+                    <span class="text-xs sm:text-sm font-extrabold text-[#38bdf8] uppercase tracking-wide">ACTIVOS / NAVEGANDO</span>
+                </div>
+
+                <!-- BARRA PROGRESO UNICOLOR -->
+                <div class="w-full h-3 bg-slate-900/90 rounded-full overflow-hidden p-0.5 border border-white/15 shadow-inner flex mt-1">
+                    <div id="dicBarEnCampana" class="h-full bg-[#38bdf8] rounded-full shadow-[0_0_15px_rgba(56,189,248,0.3)] progress-bar-fill" style="width: 100%;"></div>
+                </div>
+
+                <!-- DESGLOSE BOXES -->
+                <div class="flex flex-col gap-1.5 mt-1">
+                    <span class="text-[10px] font-black text-slate-300 uppercase tracking-wider flex items-center gap-1">
+                        <i class="fa-solid fa-cubes text-[#66FFFF]"></i> DESGLOSE:
+                    </span>
+                    <div class="grid grid-cols-1 gap-2">
+                        <!-- EN CAMPAÑA -->
+                        <div class="p-2.5 rounded-xl border border-[#38bdf8]/40 bg-[#020b1f]/90 flex flex-col justify-between gap-1">
+                            <span class="text-[9.5px] font-extrabold text-slate-300 uppercase flex items-center gap-1">
+                                <i class="fa-solid fa-phone-volume text-[#38bdf8]"></i> EN CAMPAÑA
+                            </span>
+                            <div class="flex justify-between items-center mt-0.5">
+                                <span class="text-xs font-black text-white" id="dicRecEnCampana">237 usu.</span>
+                                <span class="px-1.5 py-0.5 rounded bg-[#38bdf8]/20 border border-[#38bdf8]/50 text-[#38bdf8] text-[9.5px] font-black" id="dicRecEnCampanaPct">100,0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 2: INDICADOR CLAVE TASA DE RECUPERACIÓN SOBRE LA META -->
+            <div class="glass-card-inner p-4 sm:p-5 rounded-2xl border border-[#38bdf8]/50 shadow-[0_0_15px_rgba(56,189,248,0.3)] bg-gradient-to-b from-[#081c47]/90 to-[#020b1f]/95 flex flex-col gap-3 relative overflow-hidden">
+                <div class="flex justify-between items-start">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-extrabold text-[#38bdf8] uppercase tracking-wider flex items-center gap-1">
+                            <i class="fa-solid fa-bullseye text-[#38bdf8]"></i> INDICADOR CLAVE
+                        </span>
+                        <h4 class="text-xs sm:text-sm font-black text-white uppercase tracking-tight leading-snug">TASA DE RECUPERACIÓN SOBRE LA META</h4>
+                        <span class="text-[10px] text-slate-400 font-semibold">(Conversión)</span>
+                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-[#38bdf8]/15 border border-[#38bdf8]/50 text-[#38bdf8] flex items-center justify-center text-base shadow-[0_0_15px_rgba(56,189,248,0.3)] shrink-0">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-end mt-1">
+                    <span class="text-2xl sm:text-3xl font-black text-[#38bdf8] tracking-tight" id="dicConversionPct">5,91%</span>
+                    <div class="flex flex-col items-end text-right">
+                        <span class="text-xs sm:text-sm font-black text-white" id="dicRecRatio">(237 / 4.008)</span>
+                        <span class="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest">EN CAMPAÑA / META</span>
+                    </div>
+                </div>
+
+                <!-- BARRA DE PROGRESO DE CONVERSIÓN -->
+                <div class="w-full h-3 bg-slate-900/90 rounded-full overflow-hidden p-0.5 border border-[#38bdf8]/30 shadow-inner">
+                    <div id="dicConversionBar" class="h-full bg-gradient-to-r from-[#0032A1] via-[#38bdf8] to-[#66FFFF] rounded-full progress-bar-fill shadow-[0_0_15px_rgba(56,189,248,0.3)]" style="width: 5.91%;"></div>
+                </div>
+
+                <!-- STICKER INFORMATIVO META GLOBAL -->
+                <div class="px-3 py-1.5 rounded-xl bg-[#020b1f]/95 border border-white/20 text-[10px] sm:text-[10.5px] font-bold text-slate-300 flex items-center justify-between">
+                    <span class="flex items-center gap-1.5 text-slate-300">
+                        <i class="fa-solid fa-circle-info text-[#38bdf8]"></i> Meta global fijada:
+                    </span>
+                    <strong class="text-white font-black" id="dicMetaFixedDisplay">4.008 usuarios (13,02% Cartera)</strong>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MODAL FOOTER ACTION -->
+        <div class="p-4 border-t border-white/10 bg-[#010818] flex justify-end">
+            <button onclick="closeDiciembreModal()" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#0032A1] to-[#38bdf8] text-white text-xs font-black hover:brightness-125 transition shadow-[0_0_15px_rgba(56,189,248,0.3)] flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-check"></i> ENTENDIDO
+            </button>
+        </div>
+    </div>
+
     <!-- DRAWER BACKDROP -->
     <div id="drawerBackdrop" onclick="toggleEditorDrawer()" class="drawer-backdrop"></div>
 
@@ -1212,6 +1327,7 @@
                             <button id="btnPeriodSeptiembre" onclick="switchPeriod('septiembre')" type="button" class="px-4 py-2 rounded-xl border border-[#66FFFF] bg-[#66FFFF]/10 text-xs font-black text-[#66FFFF] hover:bg-[#66FFFF]/20 transition shadow-[0_0_15px_rgba(102,255,255,0.25)] min-w-[95px]">Septiembre</button>
                             <button id="btnPeriodOctubre" onclick="switchPeriod('octubre')" type="button" class="px-4 py-2 rounded-xl border border-[#FFED00] bg-[#FFED00]/10 text-xs font-black text-[#FFED00] hover:bg-[#FFED00]/20 transition shadow-[0_0_15px_rgba(255,237,0,0.25)] min-w-[85px]">Octubre</button>
                             <button id="btnPeriodNoviembre" onclick="switchPeriod('noviembre')" type="button" class="px-4 py-2 rounded-xl border border-[#00bfa5] bg-[#00bfa5]/10 text-xs font-black text-[#00bfa5] hover:bg-[#00bfa5]/20 transition shadow-[0_0_15px_rgba(0,191,165,0.25)] min-w-[85px]">Noviembre</button>
+                            <button id="btnPeriodDiciembre" onclick="switchPeriod('diciembre')" type="button" class="px-4 py-2 rounded-xl border border-[#38bdf8] bg-[#38bdf8]/10 text-xs font-black text-[#38bdf8] hover:bg-[#38bdf8]/20 transition shadow-[0_0_15px_rgba(56,189,248,0.25)] min-w-[85px]">Diciembre</button>
                         </div>
                     </fieldset>
 
@@ -1256,7 +1372,7 @@
                     </div>
 
                     <!-- TARJETAS DE RESUMEN DE LOS MESES (DINÁMICAS) -->
-                    <div id="resumenCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+                    <div id="resumenCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-3.5">
                         <!-- Dynamic Month Cards rendered by JS -->
                     </div>
 

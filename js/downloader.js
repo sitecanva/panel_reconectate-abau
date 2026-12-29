@@ -139,6 +139,10 @@ function downloadUpdatedHTML() {
       ${openNoviembreModal.toString()}
       ${closeNoviembreModal.toString()}
 
+      ${renderDiciembreModalData.toString()}
+      ${openDiciembreModal.toString()}
+      ${closeDiciembreModal.toString()}
+
       ${switchCampaign.toString()}
       ${switchPeriod.toString()}
       ${switchChannelView.toString()}
@@ -188,6 +192,9 @@ function downloadUpdatedHTML() {
       window.renderNoviembreModalData = renderNoviembreModalData;
       window.openNoviembreModal = openNoviembreModal;
       window.closeNoviembreModal = closeNoviembreModal;
+      window.renderDiciembreModalData = renderDiciembreModalData;
+      window.openDiciembreModal = openDiciembreModal;
+      window.closeDiciembreModal = closeDiciembreModal;
       window.renderSMSData = renderSMSData;
       window.drawSmsDonutChart = drawSmsDonutChart;
       window.copySmsMessageText = copySmsMessageText;

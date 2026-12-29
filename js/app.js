@@ -72,6 +72,12 @@ window.renderSeptiembreModalData = renderSeptiembreModalData;
 window.openOctubreModal = openOctubreModal;
 window.closeOctubreModal = closeOctubreModal;
 window.renderOctubreModalData = renderOctubreModalData;
+window.openNoviembreModal = openNoviembreModal;
+window.closeNoviembreModal = closeNoviembreModal;
+window.renderNoviembreModalData = renderNoviembreModalData;
+window.openDiciembreModal = openDiciembreModal;
+window.closeDiciembreModal = closeDiciembreModal;
+window.renderDiciembreModalData = renderDiciembreModalData;
 
 window.renderSMSData = renderSMSData;
 window.drawSmsDonutChart = drawSmsDonutChart;

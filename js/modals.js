@@ -9,11 +9,13 @@ function switchPeriod(periodKey) {
   const btnSep = document.getElementById("btnPeriodSeptiembre");
   const btnOct = document.getElementById("btnPeriodOctubre");
   const btnNov = document.getElementById("btnPeriodNoviembre");
+  const btnDic = document.getElementById("btnPeriodDiciembre");
 
   if (btnAug) btnAug.className = "px-4 py-2 rounded-xl border border-[#FF00A8] text-xs font-black text-[#FF00A8] hover:bg-[#FF00A8]/20 transition " + (periodKey === 'agosto' ? 'bg-[#FF00A8]/30 shadow-[0_0_15px_rgba(255,0,168,0.25)]' : 'bg-[#FF00A8]/10');
   if (btnSep) btnSep.className = "px-4 py-2 rounded-xl border border-[#66FFFF] text-xs font-black text-[#66FFFF] hover:bg-[#66FFFF]/20 transition " + (periodKey === 'septiembre' ? 'bg-[#66FFFF]/30 shadow-[0_0_15px_rgba(102,255,255,0.25)]' : 'bg-[#66FFFF]/10');
   if (btnOct) btnOct.className = "px-4 py-2 rounded-xl border border-[#FFED00] text-xs font-black text-[#FFED00] hover:bg-[#FFED00]/20 transition " + (periodKey === 'octubre' ? 'bg-[#FFED00]/30 shadow-[0_0_15px_rgba(255,237,0,0.25)]' : 'bg-[#FFED00]/10');
   if (btnNov) btnNov.className = "px-4 py-2 rounded-xl border border-[#00bfa5] text-xs font-black text-[#00bfa5] hover:bg-[#00bfa5]/20 transition " + (periodKey === 'noviembre' ? 'bg-[#00bfa5]/30 shadow-[0_0_15px_rgba(0,191,165,0.25)]' : 'bg-[#00bfa5]/10');
+  if (btnDic) btnDic.className = "px-4 py-2 rounded-xl border border-[#38bdf8] text-xs font-black text-[#38bdf8] hover:bg-[#38bdf8]/20 transition " + (periodKey === 'diciembre' ? 'bg-[#38bdf8]/30 shadow-[0_0_15px_rgba(56,189,248,0.25)]' : 'bg-[#38bdf8]/10');
 
   const badge = document.getElementById("viewModeBadge");
   if (badge) badge.innerText = `Vista: ${periodKey.toUpperCase()}`;
@@ -26,6 +28,8 @@ function switchPeriod(periodKey) {
     openOctubreModal();
   } else if (periodKey === 'noviembre') {
     openNoviembreModal();
+  } else if (periodKey === 'diciembre') {
+    openDiciembreModal();
   }
 }
 
@@ -126,7 +130,7 @@ function switchCampaign(campaignKey) {
       buttonsContainer.classList.add("hidden");
     }
 
-    ['btnPeriodAgosto', 'btnPeriodSeptiembre', 'btnPeriodOctubre', 'btnPeriodNoviembre', 'btnPeriod_agosto', 'btnPeriod_septiembre', 'btnPeriod_octubre', 'btnPeriod_noviembre'].forEach(id => {
+    ['btnPeriodAgosto', 'btnPeriodSeptiembre', 'btnPeriodOctubre', 'btnPeriodNoviembre', 'btnPeriodDiciembre', 'btnPeriod_agosto', 'btnPeriod_septiembre', 'btnPeriod_octubre', 'btnPeriod_noviembre', 'btnPeriod_diciembre'].forEach(id => {
       const el = document.getElementById(id);
       if (el) {
         el.style.display = "none";
@@ -373,7 +377,6 @@ function renderAgostoModalData() {
   if (barConversion) barConversion.style.width = `${Math.min(conversionPct, 100).toFixed(2)}%`;
   if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${(Math.floor(metaPct * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}% Cartera)`;
 }
-
 // SEPTIEMBRE RESUMEN MODAL HANDLERS
 function openSeptiembreModal() {
   renderSeptiembreModalData();
@@ -437,7 +440,6 @@ function renderSeptiembreModalData() {
   if (barConversion) barConversion.style.width = `${Math.min(conversionPct, 100).toFixed(2)}%`;
   if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${(Math.floor(metaPct * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}% Cartera)`;
 }
-
 // OCTUBRE RESUMEN MODAL HANDLERS
 function openOctubreModal() {
   renderOctubreModalData();
@@ -501,7 +503,6 @@ function renderOctubreModalData() {
   if (barConversion) barConversion.style.width = `${Math.min(conversionPct, 100).toFixed(2)}%`;
   if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${(Math.floor(metaPct * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}% Cartera)`;
 }
-
 // NOVIEMBRE RESUMEN MODAL HANDLERS
 function openNoviembreModal() {
   renderNoviembreModalData();
@@ -555,6 +556,68 @@ function renderNoviembreModalData() {
   const elMetaFixed = document.getElementById("novMetaFixedDisplay");
 
   if (elTotal) elTotal.innerText = totalNoviembre.toLocaleString("es-VE");
+  if (elRecCampana) elRecCampana.innerText = `${recCampana.toLocaleString("es-VE")} usu.`;
+  if (elRecCampanaPct) elRecCampanaPct.innerText = `100,0%`;
+
+  if (barCampana) barCampana.style.width = `100%`;
+
+  if (elConversionPct) elConversionPct.innerText = `${conversionPct.toFixed(2).replace('.', ',')}%`;
+  if (elRatio) elRatio.innerText = `(${recCampana.toLocaleString("es-VE")} / ${metaGlobal.toLocaleString("es-VE")})`;
+  if (barConversion) barConversion.style.width = `${Math.min(conversionPct, 100).toFixed(2)}%`;
+  if (elMetaFixed) elMetaFixed.innerText = `${metaGlobal.toLocaleString("es-VE")} usuarios (${(Math.floor(metaPct * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}% Cartera)`;
+}
+
+// DICIEMBRE RESUMEN MODAL HANDLERS
+function openDiciembreModal() {
+  renderDiciembreModalData();
+  const modal = document.getElementById("diciembreModal");
+  const backdrop = document.getElementById("diciembreModalBackdrop");
+  if (modal && backdrop) {
+    modal.style.display = "flex";
+    backdrop.style.display = "block";
+    modal.classList.remove("hidden");
+    modal.classList.add("active-modal");
+    backdrop.classList.remove("hidden");
+    setTimeout(() => { backdrop.classList.add("opacity-100"); }, 10);
+  }
+}
+
+function closeDiciembreModal() {
+  const modal = document.getElementById("diciembreModal");
+  const backdrop = document.getElementById("diciembreModalBackdrop");
+  if (modal && backdrop) {
+    backdrop.classList.remove("opacity-100");
+    setTimeout(() => {
+      modal.style.display = "none";
+      backdrop.style.display = "none";
+      modal.classList.add("hidden");
+      modal.classList.remove("active-modal");
+      backdrop.classList.add("hidden");
+    }, 200);
+  }
+}
+
+function renderDiciembreModalData() {
+  const universo = Number(ReportState.metrics.universo) || 30770;
+  const metaPct = Number(ReportState.metrics.metaPct) || 13.0257;
+  const metaGlobal = Math.round(universo * (metaPct / 100));
+
+  const recCampana = Number(ReportState.metrics.recuperadosEnCampanaDiciembre !== undefined ? ReportState.metrics.recuperadosEnCampanaDiciembre : 237);
+  const totalDiciembre = recCampana;
+
+  const conversionPct = metaGlobal > 0 ? (recCampana / metaGlobal) * 100 : 0;
+
+  const elTotal = document.getElementById("dicRecTotal");
+  const elRecCampana = document.getElementById("dicRecEnCampana");
+  const elRecCampanaPct = document.getElementById("dicRecEnCampanaPct");
+  const barCampana = document.getElementById("dicBarEnCampana");
+
+  const elConversionPct = document.getElementById("dicConversionPct");
+  const elRatio = document.getElementById("dicRecRatio");
+  const barConversion = document.getElementById("dicConversionBar");
+  const elMetaFixed = document.getElementById("dicMetaFixedDisplay");
+
+  if (elTotal) elTotal.innerText = totalDiciembre.toLocaleString("es-VE");
   if (elRecCampana) elRecCampana.innerText = `${recCampana.toLocaleString("es-VE")} usu.`;
   if (elRecCampanaPct) elRecCampanaPct.innerText = `100,0%`;
 
