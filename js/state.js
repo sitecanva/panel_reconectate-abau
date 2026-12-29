@@ -10,7 +10,7 @@ const defaultState = {
     campaignSubTitleVal: "CAMPAÑA RECONÉCTATE CON ABA ULTRA",
     mainTitleHeader: "REPORTE EJECUTIVO GESTIÓN Y RECUPERACIÓN",
     startDateDisplay: "03/08/2026 - 29/12/2026",
-    timeDisplay: "07:00 a. m.",
+    timeDisplay: "05:00 p. m.",
     channelDisplay: "Gestión de Llamadas Salientes",
     footerImpulsoPrefix: "IMPULSO:",
     footerTitleText: "INFOGRAFÍA EJECUTIVA - ABA ULTRA",
@@ -18,14 +18,14 @@ const defaultState = {
     footerFuenteText: "Colaboración y fuente de datos: Servicios Masivos - Mercados Masivos (VPSS)",
     footerDateDisplay: "29/12/2026"
   },
-  dataVersion: "2026-12-29-auto",
+  dataVersion: "2026-12-29-auto-v2",
   metrics: {
     universo: 30770,
     metaPct: 13.0257,
     fuerzaVenta: 70,
-    carteraGestionada: 15329,
-    llamadasEfectivas: 7503,
-    recuperadosEnCampana: 2304,
+    carteraGestionada: 15321,
+    llamadasEfectivas: 7495,
+    recuperadosEnCampana: 2296,
     recuperadosPreCampana: 39,
     recuperadosEnCampanaAgosto: 935,
     recuperadosPreCampanaAgosto: 39,
@@ -37,14 +37,14 @@ const defaultState = {
     recuperadosPreCampanaNoviembre: 0,
     recuperadosEnCampanaDiciembre: 237,
     recuperadosPreCampanaDiciembre: 0,
-    ingresosEnCampanaUSD: 53839,
+    ingresosEnCampanaUSD: 53679,
     ingresosPreCampanaUSD: 975,
-    ingresosEnCampanaBs: 51149742,
+    ingresosEnCampanaBs: 50997734,
     ingresosPreCampanaBs: 720191,
-    tasaCambio: 950.05 // Bs por USD (51.149.742 / 53.839)
+    tasaCambio: 950.05 // Bs por USD (50.997.734 / 53.679)
   },
   tipificaciones: [
-    { name: "RECUPERADOS EN CAMPAÑA", count: 2304 },
+    { name: "RECUPERADOS EN CAMPAÑA", count: 2296 },
     { name: "NO DESEA EL SERVICIO", count: 1644 },
     { name: "INMUEBLE CON ETIQUETA ROJA", count: 758 },
     { name: "TIENE OTRO OPERADOR CONTRATADO", count: 502 },
@@ -52,7 +52,7 @@ const defaultState = {
     { name: "LO PENSARÁ", count: 220 }
   ],
   regions: [
-    { name: "Capital", recuperados: 1516, gestionados: 12807, offline: 54 },
+    { name: "Capital", recuperados: 1508, gestionados: 12807, offline: 54 },
     { name: "Los Llanos", recuperados: 255, gestionados: 2259, offline: 1 },
     { name: "Oriente", recuperados: 449, gestionados: 2349, offline: 3 },
     { name: "Guayana", recuperados: 209, gestionados: 902, offline: 1 },
@@ -105,7 +105,7 @@ const defaultState = {
     avanceAtencion: 64.25,
     retencionExitosa: 30.85,
     startDateDisplay: "03/08/2026 - 29/12/2026",
-    timeDisplay: "04:02 p. m.",
+    timeDisplay: "06:01 p. m.",
     channelDisplay: "Gestión de Llamadas Salientes",
     gestionTotal: [
       { name: "Pendiente por gestionar", count: 2440, pct: 35.75, color: "#94a3b8" },
@@ -170,7 +170,7 @@ const defaultState = {
 
 // CURRENT WORKING STATE (LOAD FROM LOCALSTORAGE IF AVAILABLE)
 let ReportState = JSON.parse(localStorage.getItem("aba_ultra_report_state")) || JSON.parse(JSON.stringify(defaultState));
-if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-29-auto") {
+if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-29-auto-v2") {
   ReportState = JSON.parse(JSON.stringify(defaultState));
   localStorage.setItem("aba_ultra_report_state", JSON.stringify(ReportState));
 }
