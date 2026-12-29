@@ -208,12 +208,13 @@ function renderPeriodButtons() {
     const bgStyle = isSelected ? `${color}40` : `${color}15`;
     const shadowStyle = isSelected ? `box-shadow: 0 0 15px ${color}40;` : '';
     const btnId = "btnPeriod" + m.id.charAt(0).toUpperCase() + m.id.slice(1);
+    const shortName = m.name.slice(0, 3);
 
     html += `
-      <button id="${btnId}" onclick="switchPeriod('${m.id}')" type="button" 
-        class="px-4 py-2 rounded-xl border text-xs font-black transition min-w-[85px] cursor-pointer"
+      <button id="${btnId}" onclick="switchPeriod('${m.id}')" type="button" title="${m.name}"
+        class="flex-1 min-w-[56px] px-2.5 sm:px-3 py-2 rounded-xl border text-xs font-black transition text-center whitespace-nowrap cursor-pointer"
         style="border-color: ${color}; color: ${color}; background-color: ${bgStyle}; ${shadowStyle}">
-        ${m.name}
+        ${shortName}
       </button>
     `;
   });

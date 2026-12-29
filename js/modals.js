@@ -11,11 +11,11 @@ function switchPeriod(periodKey) {
   const btnNov = document.getElementById("btnPeriodNoviembre");
   const btnDic = document.getElementById("btnPeriodDiciembre");
 
-  if (btnAug) btnAug.className = "px-4 py-2 rounded-xl border border-[#FF00A8] text-xs font-black text-[#FF00A8] hover:bg-[#FF00A8]/20 transition " + (periodKey === 'agosto' ? 'bg-[#FF00A8]/30 shadow-[0_0_15px_rgba(255,0,168,0.25)]' : 'bg-[#FF00A8]/10');
-  if (btnSep) btnSep.className = "px-4 py-2 rounded-xl border border-[#66FFFF] text-xs font-black text-[#66FFFF] hover:bg-[#66FFFF]/20 transition " + (periodKey === 'septiembre' ? 'bg-[#66FFFF]/30 shadow-[0_0_15px_rgba(102,255,255,0.25)]' : 'bg-[#66FFFF]/10');
-  if (btnOct) btnOct.className = "px-4 py-2 rounded-xl border border-[#FFED00] text-xs font-black text-[#FFED00] hover:bg-[#FFED00]/20 transition " + (periodKey === 'octubre' ? 'bg-[#FFED00]/30 shadow-[0_0_15px_rgba(255,237,0,0.25)]' : 'bg-[#FFED00]/10');
-  if (btnNov) btnNov.className = "px-4 py-2 rounded-xl border border-[#00bfa5] text-xs font-black text-[#00bfa5] hover:bg-[#00bfa5]/20 transition " + (periodKey === 'noviembre' ? 'bg-[#00bfa5]/30 shadow-[0_0_15px_rgba(0,191,165,0.25)]' : 'bg-[#00bfa5]/10');
-  if (btnDic) btnDic.className = "px-4 py-2 rounded-xl border border-[#38bdf8] text-xs font-black text-[#38bdf8] hover:bg-[#38bdf8]/20 transition " + (periodKey === 'diciembre' ? 'bg-[#38bdf8]/30 shadow-[0_0_15px_rgba(56,189,248,0.25)]' : 'bg-[#38bdf8]/10');
+  if (btnAug) btnAug.className = "flex-1 min-w-[56px] px-2.5 sm:px-3 py-2 rounded-xl border border-[#FF00A8] text-xs font-black text-[#FF00A8] hover:bg-[#FF00A8]/20 transition text-center whitespace-nowrap cursor-pointer " + (periodKey === 'agosto' ? 'bg-[#FF00A8]/30 shadow-[0_0_15px_rgba(255,0,168,0.25)]' : 'bg-[#FF00A8]/10');
+  if (btnSep) btnSep.className = "flex-1 min-w-[56px] px-2.5 sm:px-3 py-2 rounded-xl border border-[#66FFFF] text-xs font-black text-[#66FFFF] hover:bg-[#66FFFF]/20 transition text-center whitespace-nowrap cursor-pointer " + (periodKey === 'septiembre' ? 'bg-[#66FFFF]/30 shadow-[0_0_15px_rgba(102,255,255,0.25)]' : 'bg-[#66FFFF]/10');
+  if (btnOct) btnOct.className = "flex-1 min-w-[56px] px-2.5 sm:px-3 py-2 rounded-xl border border-[#FFED00] text-xs font-black text-[#FFED00] hover:bg-[#FFED00]/20 transition text-center whitespace-nowrap cursor-pointer " + (periodKey === 'octubre' ? 'bg-[#FFED00]/30 shadow-[0_0_15px_rgba(255,237,0,0.25)]' : 'bg-[#FFED00]/10');
+  if (btnNov) btnNov.className = "flex-1 min-w-[56px] px-2.5 sm:px-3 py-2 rounded-xl border border-[#00bfa5] text-xs font-black text-[#00bfa5] hover:bg-[#00bfa5]/20 transition text-center whitespace-nowrap cursor-pointer " + (periodKey === 'noviembre' ? 'bg-[#00bfa5]/30 shadow-[0_0_15px_rgba(0,191,165,0.25)]' : 'bg-[#00bfa5]/10');
+  if (btnDic) btnDic.className = "flex-1 min-w-[56px] px-2.5 sm:px-3 py-2 rounded-xl border border-[#38bdf8] text-xs font-black text-[#38bdf8] hover:bg-[#38bdf8]/20 transition text-center whitespace-nowrap cursor-pointer " + (periodKey === 'diciembre' ? 'bg-[#38bdf8]/30 shadow-[0_0_15px_rgba(56,189,248,0.25)]' : 'bg-[#38bdf8]/10');
 
   const badge = document.getElementById("viewModeBadge");
   if (badge) badge.innerText = `Vista: ${periodKey.toUpperCase()}`;
