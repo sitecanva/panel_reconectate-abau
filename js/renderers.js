@@ -930,7 +930,7 @@ function renderMantenteConectado() {
   const metaPct = Number(mc.metaPct) || 20.0;
   const metaGlobal = Math.round(universo * (metaPct / 100));
   const fuerzaVenta = Number(mc.fuerzaVenta) || 41;
-  const recuperados = Number(mc.recuperados) || 496;
+  const recuperados = Number(mc.recuperados) || 509;
   const conversionPct = metaGlobal > 0 ? (recuperados / metaGlobal) * 100 : 0;
 
   const elUniverso = document.getElementById("mcKpiUniverso");
@@ -968,8 +968,8 @@ function renderMantenteConectado() {
   const barAvance = document.getElementById("mcBarAvanceAtencion");
   const barRetencion = document.getElementById("mcBarRetencionExitosa");
 
-  const avanceVal = mc.avanceAtencion !== undefined ? Number(mc.avanceAtencion) : 62.36;
-  const retencionVal = mc.retencionExitosa !== undefined ? Number(mc.retencionExitosa) : 31.31;
+  const avanceVal = mc.avanceAtencion !== undefined ? Number(mc.avanceAtencion) : 64.25;
+  const retencionVal = mc.retencionExitosa !== undefined ? Number(mc.retencionExitosa) : 30.85;
 
   if (elAvance) elAvance.innerText = `${avanceVal.toFixed(2).replace('.', ',')}%`;
   if (elRetencion) elRetencion.innerText = `${retencionVal.toFixed(2).replace('.', ',')}%`;
@@ -1369,8 +1369,8 @@ function triggerCountUpAnimations() {
 
   if (ReportState.mantenteConectado) {
     const mc = ReportState.mantenteConectado;
-    const avanceVal = mc.avanceAtencion !== undefined ? Number(mc.avanceAtencion) : 62.36;
-    const retencionVal = mc.retencionExitosa !== undefined ? Number(mc.retencionExitosa) : 31.31;
+    const avanceVal = mc.avanceAtencion !== undefined ? Number(mc.avanceAtencion) : 64.25;
+    const retencionVal = mc.retencionExitosa !== undefined ? Number(mc.retencionExitosa) : 30.85;
     animateCountUp(document.getElementById("mcKpiAvanceAtencion"), avanceVal, { isPercent: true });
     animateCountUp(document.getElementById("mcKpiRetencionExitosa"), retencionVal, { isPercent: true });
   }

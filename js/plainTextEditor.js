@@ -7,23 +7,23 @@ let currentPlainTextTab = "llamadas";
 const exampleTemplateText = `UNIVERSO TOTAL: 30.770
 META GLOBAL: 4.008
 FUERZA DE VENTA ASIGNADA: 70
-FECHA: 03/08/2026 - 28/12/2026
-HORA DE CORTE: 05:00 p. m.
+FECHA: 03/08/2026 - 29/12/2026
+HORA DE CORTE: 07:00 a. m.
 CANAL DE COMUNICACIÓN: Gestión de Llamadas Salientes
 
-Usuarios contactados	7.504
+Usuarios contactados	7.503
 Usuarios no contactados	7.826
-Usuarios recuperados acumulados:	2.339
+Usuarios recuperados acumulados:	2.343
 Usuarios recuperados precampaña:	39
-Usuarios recuperados en campaña	2.300
+Usuarios recuperados en campaña	2.304
 Inmueble con etiqueta roja	758
 No desea el servicio	1.644
 Mensaje a tercero	228
 lo pensara	220
 Tiene otro operador contratado	502
-Cartera gestionada	15.330
-Ingresos Acumulados USD:	53.859
-Ingresos Acumulados Bs:	49.892.780
+Cartera gestionada	15.329
+Ingresos Acumulados USD:	53.839
+Ingresos Acumulados Bs:	51.149.742
 Ingresos Pre-Campaña USD:	975
 Ingresos Pre-Campaña Bs:	720.191
 Usuarios recuperados septiembre:	523
@@ -36,7 +36,7 @@ Occidente	728
 Andes	793
 Central	974
 [APORTE REGIONAL AL CUMPLIMIENTO DE LA META]	
-Capital	1.517
+Capital	1.516
 Los Llanos	255
 Oriente	449
 Guayana	209
@@ -45,7 +45,7 @@ Andes	95
 Central	86
 
 [APROVISIONADO OFFLINE]
-Capital: 59
+Capital: 54
 Los Llanos: 1
 Oriente: 3
 Guayana: 1
@@ -111,51 +111,51 @@ Total entrantes vs total sin respuesta: 512/71 (13,87%)
 1 casos Usuario con deuda en otro servicio, pendiente por pago`;
 
 const mantenteExampleTemplateText = `PARÁMETROS GENERALES
-FECHA	03/08/2026 - 28/12/2026
-HORA DE CORTE	06:01 p. m.
+FECHA	03/08/2026 - 29/12/2026
+HORA DE CORTE	04:02 p. m.
 CANAL DE COMUNICACIÓN	Gestión de Llamadas Salientes
 UNIVERSO TOTAL	6.826
 META GLOBAL	1.365	20,00%
 FUERZA DE VENTA ASIGNADA	41
 
 EFECTIVIDAD
-Avance de Atención	62,36%
-Retención Exitosa	31,31%
+Avance de Atención	64,25%
+Retención Exitosa	30,85%
 
 GESTIÓN - TOTAL
-Pendiente por gestionar	2.569	37,64%
-Exitosa	1.333	19,53%
-No Exitosa	2.924	42,84%
+Pendiente por gestionar	2.440	35,75%
+Exitosa	1.353	19,82%
+No Exitosa	3.033	44,43%
 Suma total	6.826	100,00%
 
 TIPO DE GESTIÓN
-Pendiente por gestionar	2.732	40,05%
-No Contactado	1.930	28,29%
-Derivado recuperado (Mantente Conectado)	496	7,27%
-No desea el servicio	297	4,35%
-Retiro del servicio	276	4,05%
-Usuario pasará por la oficina de Cantv	209	3,06%
-Servicio Inactivo	183	2,68%
-Mensaje a tercero	81	1,19%
-O/S RXP	73	1,07%
-Compromiso de pago	71	1,04%
-Sin teléfono de contacto	50	0,73%
+Pendiente por gestionar	2.604	38,18%
+No Contactado	1.999	29,31%
+Derivado recuperado (Mantente Conectado)	509	7,46%
+No desea el servicio	312	4,57%
+Retiro del servicio	280	4,10%
+Usuario pasará por la oficina de Cantv	211	3,09%
+Servicio Inactivo	189	2,77%
+Mensaje a tercero	82	1,20%
+O/S RXP	74	1,08%
+Compromiso de pago	72	1,06%
+Sin teléfono de contacto	52	0,76%
+Imposibilidad de pago	49	0,72%
 Pendiente aplicación del Plan especial de cobranza	48	0,70%
-Imposibilidad de pago	46	0,67%
-No  aceptó ningún plan de negociación	44	0,64%
+No  aceptó ningún plan de negociación	44	0,65%
 Rellamar	34	0,50%
-Tiene otro operador contratado	29	0,43%
+Tiene otro operador contratado	31	0,45%
 Se aplicación del Plan especial de cobranza y se recuperó el servicio	29	0,43%
+Nunca funcionó	29	0,43%
 Desconoce el servicio	29	0,43%
-Nunca funcionó	27	0,40%
-No desea suministrar información	26	0,38%
-Desconoce el servicio facturado (familiar/tercero)	18	0,26%
+No desea suministrar información	28	0,41%
+Desconoce el servicio facturado (familiar/tercero)	20	0,29%
 Nueva tipicafición	12	0,18%
 Mudanza	11	0,16%
+Titular fallecido	9	0,13%
 Inmueble desocupado/Fuera del país	9	0,13%
 solvente	8	0,12%
 Inmueble desocupado	8	0,12%
-Titular fallecido	7	0,10%
 lo pensara	6	0,09%
 se niega a pagar	5	0,07%
 Inmueble con etiqueta roja	5	0,07%
@@ -169,18 +169,18 @@ Pendiente por construcción acometida interna	1	0,01%
 Pendiente por Cable Drop	1	0,01%
 Pasara por la oficina	1	0,01%
 ONT dañado	1	0,01%
-no desea suministrar informacion	1	0,01%
+No Exitosa	1	0,01%
 
 GESTIÓN REGIONAL - TOTAL ASIGNADO/GESTIONADO
-ANDES	544	12,78%
-CAPITAL	691	16,23%
-CENTRAL	1.176	27,63%
-GUAYANA	448	10,52%
-LOS ANDES	42	0,99%
-LOS LLANOS	566	13,30%
-OCCIDENTE	200	4,70%
-ORIENTE	590	13,86%
-Suma total	4.257	100,00%`;
+ANDES	544	12,40%
+CAPITAL	786	17,92%
+CENTRAL	1.176	26,81%
+GUAYANA	448	10,21%
+LOS ANDES	42	0,96%
+LOS LLANOS	586	13,36%
+OCCIDENTE	201	4,58%
+ORIENTE	603	13,75%
+Suma total	4.386	100,00%`;
 
 function openPlainTextModal() {
   const modal = document.getElementById("plainTextModal");
@@ -563,16 +563,16 @@ function generateMantentePlainTextReport() {
   const mc = ReportState.mantenteConectado;
 
   let text = `PARÁMETROS GENERALES\n`;
-  text += `FECHA\t${mc.startDateDisplay || "03/08/2026 - 28/12/2026"}\n`;
-  text += `HORA DE CORTE\t${mc.timeDisplay || "06:01 p. m."}\n`;
+  text += `FECHA\t${mc.startDateDisplay || "03/08/2026 - 29/12/2026"}\n`;
+  text += `HORA DE CORTE\t${mc.timeDisplay || "04:02 p. m."}\n`;
   text += `CANAL DE COMUNICACIÓN\t${mc.channelDisplay || "Gestión de Llamadas Salientes"}\n`;
   text += `UNIVERSO TOTAL\t${(mc.universo || 6826).toLocaleString("es-VE")}\n`;
   text += `META GLOBAL\t${Math.round((mc.universo || 6826) * (mc.metaPct / 100)).toLocaleString("es-VE")}\t${(Math.floor(Number(mc.metaPct) * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}%\n`;
   text += `TALENTO HUMANO ASIGNADO\t${mc.talentoHumanoAsignado || mc.fuerzaVenta || 41}\n\n`;
 
   text += `EFECTIVIDAD\n`;
-  const avance = Number(mc.avanceAtencion !== undefined ? mc.avanceAtencion : 62.36);
-  const retencion = Number(mc.retencionExitosa !== undefined ? mc.retencionExitosa : 31.31);
+  const avance = Number(mc.avanceAtencion !== undefined ? mc.avanceAtencion : 64.25);
+  const retencion = Number(mc.retencionExitosa !== undefined ? mc.retencionExitosa : 30.85);
   text += `Avance de Atención\t${avance.toFixed(2).replace('.', ',')}%\n`;
   text += `Retención Exitosa\t${retencion.toFixed(2).replace('.', ',')}%\n\n`;
 
@@ -658,26 +658,26 @@ function generatePlainTextReport() {
   const ocTot = (Number(oc.enCampana) || 0) + (Number(oc.preCampana) || 0);
   const nvTot = (Number(nv.enCampana) || 0) + (Number(nv.preCampana) || 0);
 
-  const recCampana = Number(m.recuperadosEnCampana) || 2300;
+  const recCampana = Number(m.recuperadosEnCampana) || 2304;
   const recPre = Number(m.recuperadosPreCampana) || 39;
   const recTotal = recCampana + recPre;
 
-  const ingCampanaUSD = Number(m.ingresosEnCampanaUSD) || 53859;
+  const ingCampanaUSD = Number(m.ingresosEnCampanaUSD) || 53839;
   const ingPreUSD = Number(m.ingresosPreCampanaUSD) || 975;
   const ingTotalUSD = ingCampanaUSD + ingPreUSD;
-  const tasa = Number(m.tasaCambio) || 926.36;
+  const tasa = Number(m.tasaCambio) || 950.05;
 
   const ingCampanaBs = Number(m.ingresosEnCampanaBs) || Math.round(ingCampanaUSD * tasa);
   const ingPreBs = Number(m.ingresosPreCampanaBs) || Math.round(ingPreUSD * tasa);
   const ingTotalBs = ingCampanaBs + ingPreBs;
 
-  const efec = Number(m.llamadasEfectivas) || 7504;
-  const gest = Number(m.carteraGestionada) || 15330;
+  const efec = Number(m.llamadasEfectivas) || 7503;
+  const gest = Number(m.carteraGestionada) || 15329;
   const noEfec = Math.max(gest - efec, 0);
 
   let text = `PARÁMETROS GENERALES\t\t
-FECHA\t${ReportState.texts.startDateDisplay || "03/08/2026 - 28/12/2026"}\t(fecha fin se actualiza automáticamente)
-HORA DE CORTE\t${ReportState.texts.timeDisplay || "05:00 p. m."}\t(hora se actualiza automáticamente)
+FECHA\t${ReportState.texts.startDateDisplay || "03/08/2026 - 29/12/2026"}\t(fecha fin se actualiza automáticamente)
+HORA DE CORTE\t${ReportState.texts.timeDisplay || "07:00 a. m."}\t(hora se actualiza automáticamente)
 CANAL DE COMUNICACIÓN\t${ReportState.texts.channelDisplay || "Gestión de Llamadas Salientes"}\t
 UNIVERSO TOTAL\t${Number(m.universo).toLocaleString("es-VE")}\t
 META GLOBAL\t${Math.round(Number(m.universo) * (Number(m.metaPct)/100)).toLocaleString("es-VE")}\t${(Math.floor(Number(m.metaPct) * 100 + 1e-9) / 100).toFixed(2).replace('.', ',')}%

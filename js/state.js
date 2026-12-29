@@ -18,14 +18,14 @@ const defaultState = {
     footerFuenteText: "Colaboración y fuente de datos: Servicios Masivos - Mercados Masivos (VPSS)",
     footerDateDisplay: "29/12/2026"
   },
-  dataVersion: "2026-12-29-diciembre",
+  dataVersion: "2026-12-29-auto",
   metrics: {
     universo: 30770,
     metaPct: 13.0257,
     fuerzaVenta: 70,
-    carteraGestionada: 15330,
-    llamadasEfectivas: 7504,
-    recuperadosEnCampana: 2300,
+    carteraGestionada: 15329,
+    llamadasEfectivas: 7503,
+    recuperadosEnCampana: 2304,
     recuperadosPreCampana: 39,
     recuperadosEnCampanaAgosto: 935,
     recuperadosPreCampanaAgosto: 39,
@@ -37,14 +37,14 @@ const defaultState = {
     recuperadosPreCampanaNoviembre: 0,
     recuperadosEnCampanaDiciembre: 237,
     recuperadosPreCampanaDiciembre: 0,
-    ingresosEnCampanaUSD: 53859,
+    ingresosEnCampanaUSD: 53839,
     ingresosPreCampanaUSD: 975,
-    ingresosEnCampanaBs: 51168743,
+    ingresosEnCampanaBs: 51149742,
     ingresosPreCampanaBs: 720191,
-    tasaCambio: 950.05 // Bs por USD (51.168.743 / 53.859)
+    tasaCambio: 950.05 // Bs por USD (51.149.742 / 53.839)
   },
   tipificaciones: [
-    { name: "RECUPERADOS EN CAMPAÑA", count: 2300 },
+    { name: "RECUPERADOS EN CAMPAÑA", count: 2304 },
     { name: "NO DESEA EL SERVICIO", count: 1644 },
     { name: "INMUEBLE CON ETIQUETA ROJA", count: 758 },
     { name: "TIENE OTRO OPERADOR CONTRATADO", count: 502 },
@@ -52,7 +52,7 @@ const defaultState = {
     { name: "LO PENSARÁ", count: 220 }
   ],
   regions: [
-    { name: "Capital", recuperados: 1517, gestionados: 12807, offline: 59 },
+    { name: "Capital", recuperados: 1516, gestionados: 12807, offline: 54 },
     { name: "Los Llanos", recuperados: 255, gestionados: 2259, offline: 1 },
     { name: "Oriente", recuperados: 449, gestionados: 2349, offline: 3 },
     { name: "Guayana", recuperados: 209, gestionados: 902, offline: 1 },
@@ -101,45 +101,45 @@ const defaultState = {
     metaPct: 20.00,
     fuerzaVenta: 41,
     talentoHumanoAsignado: 41,
-    recuperados: 496,
-    avanceAtencion: 62.36,
-    retencionExitosa: 31.31,
-    startDateDisplay: "03/08/2026 - 28/12/2026",
-    timeDisplay: "06:01 p. m.",
+    recuperados: 509,
+    avanceAtencion: 64.25,
+    retencionExitosa: 30.85,
+    startDateDisplay: "03/08/2026 - 29/12/2026",
+    timeDisplay: "04:02 p. m.",
     channelDisplay: "Gestión de Llamadas Salientes",
     gestionTotal: [
-      { name: "Pendiente por gestionar", count: 2569, pct: 37.64, color: "#94a3b8" },
-      { name: "Exitosa", count: 1333, pct: 19.53, color: "#66FFFF" },
-      { name: "No Exitosa", count: 2924, pct: 42.84, color: "#FF00A8" }
+      { name: "Pendiente por gestionar", count: 2440, pct: 35.75, color: "#94a3b8" },
+      { name: "Exitosa", count: 1353, pct: 19.82, color: "#66FFFF" },
+      { name: "No Exitosa", count: 3033, pct: 44.43, color: "#FF00A8" }
     ],
     tipoGestion: [
-      { name: "Pendiente por gestionar", count: 2732, pct: 40.05, color: "#94a3b8" },
-      { name: "No Contactado", count: 1930, pct: 28.29, color: "#f97316" },
-      { name: "Derivado recuperado (Mantente Conectado)", count: 496, pct: 7.27, color: "#66FFFF" },
-      { name: "No desea el servicio", count: 297, pct: 4.35, color: "#FF00A8" },
-      { name: "Retiro del servicio", count: 276, pct: 4.05, color: "#a855f7" },
-      { name: "Usuario pasará por la oficina de Cantv", count: 209, pct: 3.06, color: "#FFED00" },
-      { name: "Servicio Inactivo", count: 183, pct: 2.68, color: "#94a3b8" },
-      { name: "Mensaje a tercero", count: 81, pct: 1.19, color: "#38bdf8" },
-      { name: "O/S RXP", count: 73, pct: 1.07, color: "#c084fc" },
-      { name: "Compromiso de pago", count: 71, pct: 1.04, color: "#00bfa5" },
-      { name: "Sin teléfono de contacto", count: 50, pct: 0.73, color: "#94a3b8" },
+      { name: "Pendiente por gestionar", count: 2604, pct: 38.18, color: "#94a3b8" },
+      { name: "No Contactado", count: 1999, pct: 29.31, color: "#f97316" },
+      { name: "Derivado recuperado (Mantente Conectado)", count: 509, pct: 7.46, color: "#66FFFF" },
+      { name: "No desea el servicio", count: 312, pct: 4.57, color: "#FF00A8" },
+      { name: "Retiro del servicio", count: 280, pct: 4.10, color: "#a855f7" },
+      { name: "Usuario pasará por la oficina de Cantv", count: 211, pct: 3.09, color: "#FFED00" },
+      { name: "Servicio Inactivo", count: 189, pct: 2.77, color: "#94a3b8" },
+      { name: "Mensaje a tercero", count: 82, pct: 1.20, color: "#38bdf8" },
+      { name: "O/S RXP", count: 74, pct: 1.08, color: "#c084fc" },
+      { name: "Compromiso de pago", count: 72, pct: 1.06, color: "#00bfa5" },
+      { name: "Sin teléfono de contacto", count: 52, pct: 0.76, color: "#94a3b8" },
+      { name: "Imposibilidad de pago", count: 49, pct: 0.72, color: "#94a3b8" },
       { name: "Pendiente aplicación del Plan especial de cobranza", count: 48, pct: 0.70, color: "#94a3b8" },
-      { name: "Imposibilidad de pago", count: 46, pct: 0.67, color: "#94a3b8" },
-      { name: "No  aceptó ningún plan de negociación", count: 44, pct: 0.64, color: "#94a3b8" },
+      { name: "No  aceptó ningún plan de negociación", count: 44, pct: 0.65, color: "#94a3b8" },
       { name: "Rellamar", count: 34, pct: 0.50, color: "#94a3b8" },
-      { name: "Tiene otro operador contratado", count: 29, pct: 0.43, color: "#FFED00" },
+      { name: "Tiene otro operador contratado", count: 31, pct: 0.45, color: "#FFED00" },
       { name: "Se aplicación del Plan especial de cobranza y se recuperó el servicio", count: 29, pct: 0.43, color: "#66FFFF" },
+      { name: "Nunca funcionó", count: 29, pct: 0.43, color: "#94a3b8" },
       { name: "Desconoce el servicio", count: 29, pct: 0.43, color: "#a855f7" },
-      { name: "Nunca funcionó", count: 27, pct: 0.40, color: "#94a3b8" },
-      { name: "No desea suministrar información", count: 26, pct: 0.38, color: "#94a3b8" },
-      { name: "Desconoce el servicio facturado (familiar/tercero)", count: 18, pct: 0.26, color: "#94a3b8" },
+      { name: "No desea suministrar información", count: 28, pct: 0.41, color: "#94a3b8" },
+      { name: "Desconoce el servicio facturado (familiar/tercero)", count: 20, pct: 0.29, color: "#94a3b8" },
       { name: "Nueva tipicafición", count: 12, pct: 0.18, color: "#94a3b8" },
       { name: "Mudanza", count: 11, pct: 0.16, color: "#94a3b8" },
+      { name: "Titular fallecido", count: 9, pct: 0.13, color: "#94a3b8" },
       { name: "Inmueble desocupado/Fuera del país", count: 9, pct: 0.13, color: "#94a3b8" },
       { name: "solvente", count: 8, pct: 0.12, color: "#94a3b8" },
       { name: "Inmueble desocupado", count: 8, pct: 0.12, color: "#94a3b8" },
-      { name: "Titular fallecido", count: 7, pct: 0.10, color: "#94a3b8" },
       { name: "lo pensara", count: 6, pct: 0.09, color: "#94a3b8" },
       { name: "se niega a pagar", count: 5, pct: 0.07, color: "#94a3b8" },
       { name: "Inmueble con etiqueta roja", count: 5, pct: 0.07, color: "#94a3b8" },
@@ -153,24 +153,24 @@ const defaultState = {
       { name: "Pendiente por Cable Drop", count: 1, pct: 0.01, color: "#94a3b8" },
       { name: "Pasara por la oficina", count: 1, pct: 0.01, color: "#94a3b8" },
       { name: "ONT dañado", count: 1, pct: 0.01, color: "#94a3b8" },
-      { name: "no desea suministrar informacion", count: 1, pct: 0.01, color: "#94a3b8" }
+      { name: "No Exitosa", count: 1, pct: 0.01, color: "#94a3b8" }
     ],
     gestionRegional: [
-      { name: "Andes", count: 544, pct: 12.78 },
-      { name: "Capital", count: 691, pct: 16.23 },
-      { name: "Central", count: 1176, pct: 27.63 },
-      { name: "Guayana", count: 448, pct: 10.52 },
-      { name: "Los Andes", count: 42, pct: 0.99 },
-      { name: "Los Llanos", count: 566, pct: 13.30 },
-      { name: "Occidente", count: 200, pct: 4.70 },
-      { name: "Oriente", count: 590, pct: 13.86 }
+      { name: "Andes", count: 544, pct: 12.40 },
+      { name: "Capital", count: 786, pct: 17.92 },
+      { name: "Central", count: 1176, pct: 26.81 },
+      { name: "Guayana", count: 448, pct: 10.21 },
+      { name: "Los Andes", count: 42, pct: 0.96 },
+      { name: "Los Llanos", count: 586, pct: 13.36 },
+      { name: "Occidente", count: 201, pct: 4.58 },
+      { name: "Oriente", count: 603, pct: 13.75 }
     ]
   }
 };
 
 // CURRENT WORKING STATE (LOAD FROM LOCALSTORAGE IF AVAILABLE)
 let ReportState = JSON.parse(localStorage.getItem("aba_ultra_report_state")) || JSON.parse(JSON.stringify(defaultState));
-if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-29-diciembre") {
+if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-29-auto") {
   ReportState = JSON.parse(JSON.stringify(defaultState));
   localStorage.setItem("aba_ultra_report_state", JSON.stringify(ReportState));
 }
@@ -190,8 +190,8 @@ if (ReportState.texts && !ReportState.texts.footerImpulsoPrefix) {
 }
 if (!ReportState.smsMetrics) ReportState.smsMetrics = JSON.parse(JSON.stringify(defaultState.smsMetrics));
 if (!ReportState.mantenteConectado) ReportState.mantenteConectado = JSON.parse(JSON.stringify(defaultState.mantenteConectado));
-if (ReportState.mantenteConectado.avanceAtencion === undefined) ReportState.mantenteConectado.avanceAtencion = 62.36;
-if (ReportState.mantenteConectado.retencionExitosa === undefined) ReportState.mantenteConectado.retencionExitosa = 31.31;
+if (ReportState.mantenteConectado.avanceAtencion === undefined) ReportState.mantenteConectado.avanceAtencion = 64.25;
+if (ReportState.mantenteConectado.retencionExitosa === undefined) ReportState.mantenteConectado.retencionExitosa = 30.85;
 if (ReportState.mantenteConectado.talentoHumanoAsignado === undefined) ReportState.mantenteConectado.talentoHumanoAsignado = ReportState.mantenteConectado.fuerzaVenta || 41;
 if (!ReportState.activeCampaign) ReportState.activeCampaign = "reconectate";
 if (ReportState.metrics && (ReportState.metrics.universo === 20040 || !ReportState.metrics.universo || ReportState.metrics.metaPct > 100 || (ReportState.metrics.universo === 29040 && (ReportState.metrics.metaPct === 20 || ReportState.metrics.metaPct === 32.3933 || ReportState.metrics.metaPct === 13.8017)))) {
