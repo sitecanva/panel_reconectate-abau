@@ -9,56 +9,56 @@ const defaultState = {
     subHeaderText: "REPORTE DE RENDIMIENTO",
     campaignSubTitleVal: "CAMPAÑA RECONÉCTATE CON ABA ULTRA",
     mainTitleHeader: "REPORTE EJECUTIVO GESTIÓN Y RECUPERACIÓN",
-    startDateDisplay: "03/08/2026 - 29/12/2026",
+    startDateDisplay: "03/08/2026 - 30/12/2026",
     timeDisplay: "05:00 p. m.",
     channelDisplay: "Gestión de Llamadas Salientes",
     footerImpulsoPrefix: "IMPULSO:",
     footerTitleText: "INFOGRAFÍA EJECUTIVA - ABA ULTRA",
     footerElaboradoText: "Elaborado por: Mercadeo Hogares - Mercados Masivos (VPSS)",
     footerFuenteText: "Colaboración y fuente de datos: Servicios Masivos - Mercados Masivos (VPSS)",
-    footerDateDisplay: "29/12/2026"
+    footerDateDisplay: "30/12/2026"
   },
-  dataVersion: "2026-12-29-auto-v2",
+  dataVersion: "2026-12-30-auto",
   metrics: {
     universo: 30770,
     metaPct: 13.0257,
     fuerzaVenta: 70,
-    carteraGestionada: 15321,
-    llamadasEfectivas: 7495,
-    recuperadosEnCampana: 2296,
+    carteraGestionada: 15192,
+    llamadasEfectivas: 7383,
+    recuperadosEnCampana: 2223,
     recuperadosPreCampana: 39,
-    recuperadosEnCampanaAgosto: 935,
+    recuperadosEnCampanaAgosto: 928,
     recuperadosPreCampanaAgosto: 39,
-    recuperadosEnCampanaSeptiembre: 523,
+    recuperadosEnCampanaSeptiembre: 522,
     recuperadosPreCampanaSeptiembre: 0,
-    recuperadosEnCampanaOctubre: 384,
+    recuperadosEnCampanaOctubre: 383,
     recuperadosPreCampanaOctubre: 0,
-    recuperadosEnCampanaNoviembre: 474,
+    recuperadosEnCampanaNoviembre: 472,
     recuperadosPreCampanaNoviembre: 0,
-    recuperadosEnCampanaDiciembre: 237,
+    recuperadosEnCampanaDiciembre: 385,
     recuperadosPreCampanaDiciembre: 0,
-    ingresosEnCampanaUSD: 53679,
+    ingresosEnCampanaUSD: 54413,
     ingresosPreCampanaUSD: 975,
-    ingresosEnCampanaBs: 50997734,
+    ingresosEnCampanaBs: 51695071,
     ingresosPreCampanaBs: 720191,
-    tasaCambio: 950.05 // Bs por USD (50.997.734 / 53.679)
+    tasaCambio: 950.05 // Bs por USD (51.695.071 / 54.413)
   },
   tipificaciones: [
-    { name: "RECUPERADOS EN CAMPAÑA", count: 2296 },
-    { name: "NO DESEA EL SERVICIO", count: 1644 },
-    { name: "INMUEBLE CON ETIQUETA ROJA", count: 758 },
+    { name: "RECUPERADOS EN CAMPAÑA", count: 2223 },
+    { name: "NO DESEA EL SERVICIO", count: 1642 },
+    { name: "INMUEBLE CON ETIQUETA ROJA", count: 756 },
     { name: "TIENE OTRO OPERADOR CONTRATADO", count: 502 },
-    { name: "MENSAJE A TERCERO", count: 228 },
-    { name: "LO PENSARÁ", count: 220 }
+    { name: "MENSAJE A TERCERO", count: 227 },
+    { name: "LO PENSARÁ", count: 219 }
   ],
   regions: [
-    { name: "Capital", recuperados: 1508, gestionados: 12807, offline: 54 },
-    { name: "Los Llanos", recuperados: 255, gestionados: 2259, offline: 1 },
-    { name: "Oriente", recuperados: 449, gestionados: 2349, offline: 3 },
-    { name: "Guayana", recuperados: 209, gestionados: 902, offline: 1 },
-    { name: "Occidente", recuperados: 117, gestionados: 728, offline: 1 },
-    { name: "Andes", recuperados: 95, gestionados: 793, offline: 0 },
-    { name: "Central", recuperados: 86, gestionados: 974, offline: 0 }
+    { name: "Capital", recuperados: 1503, gestionados: 12838, offline: 54 },
+    { name: "Los Llanos", recuperados: 258, gestionados: 2264, offline: 1 },
+    { name: "Oriente", recuperados: 440, gestionados: 2354, offline: 3 },
+    { name: "Guayana", recuperados: 208, gestionados: 904, offline: 1 },
+    { name: "Occidente", recuperados: 113, gestionados: 729, offline: 1 },
+    { name: "Andes", recuperados: 100, gestionados: 793, offline: 0 },
+    { name: "Central", recuperados: 84, gestionados: 974, offline: 0 }
   ],
   casosTotalCount: 512,
   casosSinRespuesta: [
@@ -101,25 +101,25 @@ const defaultState = {
     metaPct: 20.00,
     fuerzaVenta: 41,
     talentoHumanoAsignado: 41,
-    recuperados: 509,
-    avanceAtencion: 64.25,
-    retencionExitosa: 30.85,
-    startDateDisplay: "03/08/2026 - 29/12/2026",
+    recuperados: 510,
+    avanceAtencion: 64.46,
+    retencionExitosa: 30.77,
+    startDateDisplay: "03/08/2026 - 30/12/2026",
     timeDisplay: "06:01 p. m.",
     channelDisplay: "Gestión de Llamadas Salientes",
     gestionTotal: [
-      { name: "Pendiente por gestionar", count: 2440, pct: 35.75, color: "#94a3b8" },
-      { name: "Exitosa", count: 1353, pct: 19.82, color: "#66FFFF" },
-      { name: "No Exitosa", count: 3033, pct: 44.43, color: "#FF00A8" }
+      { name: "Pendiente por gestionar", count: 2426, pct: 35.54, color: "#94a3b8" },
+      { name: "Exitosa", count: 1354, pct: 19.84, color: "#66FFFF" },
+      { name: "No Exitosa", count: 3046, pct: 44.62, color: "#FF00A8" }
     ],
     tipoGestion: [
-      { name: "Pendiente por gestionar", count: 2604, pct: 38.18, color: "#94a3b8" },
-      { name: "No Contactado", count: 1999, pct: 29.31, color: "#f97316" },
-      { name: "Derivado recuperado (Mantente Conectado)", count: 509, pct: 7.46, color: "#66FFFF" },
-      { name: "No desea el servicio", count: 312, pct: 4.57, color: "#FF00A8" },
-      { name: "Retiro del servicio", count: 280, pct: 4.10, color: "#a855f7" },
+      { name: "Pendiente por gestionar", count: 2590, pct: 37.97, color: "#94a3b8" },
+      { name: "No Contactado", count: 2006, pct: 29.41, color: "#f97316" },
+      { name: "Derivado recuperado (Mantente Conectado)", count: 510, pct: 7.48, color: "#66FFFF" },
+      { name: "No desea el servicio", count: 315, pct: 4.62, color: "#FF00A8" },
+      { name: "Retiro del servicio", count: 281, pct: 4.12, color: "#a855f7" },
       { name: "Usuario pasará por la oficina de Cantv", count: 211, pct: 3.09, color: "#FFED00" },
-      { name: "Servicio Inactivo", count: 189, pct: 2.77, color: "#94a3b8" },
+      { name: "Servicio Inactivo", count: 190, pct: 2.79, color: "#94a3b8" },
       { name: "Mensaje a tercero", count: 82, pct: 1.20, color: "#38bdf8" },
       { name: "O/S RXP", count: 74, pct: 1.08, color: "#c084fc" },
       { name: "Compromiso de pago", count: 72, pct: 1.06, color: "#00bfa5" },
@@ -129,8 +129,8 @@ const defaultState = {
       { name: "No  aceptó ningún plan de negociación", count: 44, pct: 0.65, color: "#94a3b8" },
       { name: "Rellamar", count: 34, pct: 0.50, color: "#94a3b8" },
       { name: "Tiene otro operador contratado", count: 31, pct: 0.45, color: "#FFED00" },
+      { name: "Nunca funcionó", count: 30, pct: 0.44, color: "#94a3b8" },
       { name: "Se aplicación del Plan especial de cobranza y se recuperó el servicio", count: 29, pct: 0.43, color: "#66FFFF" },
-      { name: "Nunca funcionó", count: 29, pct: 0.43, color: "#94a3b8" },
       { name: "Desconoce el servicio", count: 29, pct: 0.43, color: "#a855f7" },
       { name: "No desea suministrar información", count: 28, pct: 0.41, color: "#94a3b8" },
       { name: "Desconoce el servicio facturado (familiar/tercero)", count: 20, pct: 0.29, color: "#94a3b8" },
@@ -156,21 +156,21 @@ const defaultState = {
       { name: "No Exitosa", count: 1, pct: 0.01, color: "#94a3b8" }
     ],
     gestionRegional: [
-      { name: "Andes", count: 544, pct: 12.40 },
-      { name: "Capital", count: 786, pct: 17.92 },
-      { name: "Central", count: 1176, pct: 26.81 },
-      { name: "Guayana", count: 448, pct: 10.21 },
-      { name: "Los Andes", count: 42, pct: 0.96 },
-      { name: "Los Llanos", count: 586, pct: 13.36 },
-      { name: "Occidente", count: 201, pct: 4.58 },
-      { name: "Oriente", count: 603, pct: 13.75 }
+      { name: "Andes", count: 544, pct: 12.36 },
+      { name: "Capital", count: 787, pct: 17.89 },
+      { name: "Central", count: 1176, pct: 26.73 },
+      { name: "Guayana", count: 448, pct: 10.18 },
+      { name: "Los Andes", count: 42, pct: 0.95 },
+      { name: "Los Llanos", count: 599, pct: 13.61 },
+      { name: "Occidente", count: 201, pct: 4.57 },
+      { name: "Oriente", count: 603, pct: 13.70 }
     ]
   }
 };
 
 // CURRENT WORKING STATE (LOAD FROM LOCALSTORAGE IF AVAILABLE)
 let ReportState = JSON.parse(localStorage.getItem("aba_ultra_report_state")) || JSON.parse(JSON.stringify(defaultState));
-if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-29-auto-v2") {
+if (!ReportState.metrics || !ReportState.metrics.carteraGestionada || ReportState.metrics.carteraGestionada < 13000 || ReportState.dataVersion !== "2026-12-30-auto") {
   ReportState = JSON.parse(JSON.stringify(defaultState));
   localStorage.setItem("aba_ultra_report_state", JSON.stringify(ReportState));
 }
@@ -190,8 +190,8 @@ if (ReportState.texts && !ReportState.texts.footerImpulsoPrefix) {
 }
 if (!ReportState.smsMetrics) ReportState.smsMetrics = JSON.parse(JSON.stringify(defaultState.smsMetrics));
 if (!ReportState.mantenteConectado) ReportState.mantenteConectado = JSON.parse(JSON.stringify(defaultState.mantenteConectado));
-if (ReportState.mantenteConectado.avanceAtencion === undefined) ReportState.mantenteConectado.avanceAtencion = 64.25;
-if (ReportState.mantenteConectado.retencionExitosa === undefined) ReportState.mantenteConectado.retencionExitosa = 30.85;
+if (ReportState.mantenteConectado.avanceAtencion === undefined) ReportState.mantenteConectado.avanceAtencion = 64.46;
+if (ReportState.mantenteConectado.retencionExitosa === undefined) ReportState.mantenteConectado.retencionExitosa = 30.77;
 if (ReportState.mantenteConectado.talentoHumanoAsignado === undefined) ReportState.mantenteConectado.talentoHumanoAsignado = ReportState.mantenteConectado.fuerzaVenta || 41;
 if (!ReportState.activeCampaign) ReportState.activeCampaign = "reconectate";
 if (ReportState.metrics && (ReportState.metrics.universo === 20040 || !ReportState.metrics.universo || ReportState.metrics.metaPct > 100 || (ReportState.metrics.universo === 29040 && (ReportState.metrics.metaPct === 20 || ReportState.metrics.metaPct === 32.3933 || ReportState.metrics.metaPct === 13.8017)))) {
@@ -251,18 +251,18 @@ function updateSystemDateAndTime() {
 function ensureMonthsData() {
   if (!ReportState.months || !Array.isArray(ReportState.months) || ReportState.months.length === 0) {
     ReportState.months = [
-      { id: "agosto", name: "Agosto", enCampana: ReportState.metrics.recuperadosEnCampanaAgosto !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaAgosto) : 935, preCampana: ReportState.metrics.recuperadosPreCampanaAgosto !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaAgosto) : 39, color: "#66FFFF" },
-      { id: "septiembre", name: "Septiembre", enCampana: ReportState.metrics.recuperadosEnCampanaSeptiembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaSeptiembre) : 523, preCampana: ReportState.metrics.recuperadosPreCampanaSeptiembre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaSeptiembre) : 0, color: "#FF00A8" },
-      { id: "octubre", name: "Octubre", enCampana: ReportState.metrics.recuperadosEnCampanaOctubre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaOctubre) : 384, preCampana: ReportState.metrics.recuperadosPreCampanaOctubre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaOctubre) : 0, color: "#FFED00" },
-      { id: "noviembre", name: "Noviembre", enCampana: ReportState.metrics.recuperadosEnCampanaNoviembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaNoviembre) : 474, preCampana: ReportState.metrics.recuperadosPreCampanaNoviembre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaNoviembre) : 0, color: "#00bfa5" },
-      { id: "diciembre", name: "Diciembre", enCampana: ReportState.metrics.recuperadosEnCampanaDiciembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaDiciembre) : 237, preCampana: ReportState.metrics.recuperadosPreCampanaDiciembre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaDiciembre) : 0, color: "#38bdf8" }
+      { id: "agosto", name: "Agosto", enCampana: ReportState.metrics.recuperadosEnCampanaAgosto !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaAgosto) : 928, preCampana: ReportState.metrics.recuperadosPreCampanaAgosto !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaAgosto) : 39, color: "#66FFFF" },
+      { id: "septiembre", name: "Septiembre", enCampana: ReportState.metrics.recuperadosEnCampanaSeptiembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaSeptiembre) : 522, preCampana: ReportState.metrics.recuperadosPreCampanaSeptiembre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaSeptiembre) : 0, color: "#FF00A8" },
+      { id: "octubre", name: "Octubre", enCampana: ReportState.metrics.recuperadosEnCampanaOctubre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaOctubre) : 383, preCampana: ReportState.metrics.recuperadosPreCampanaOctubre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaOctubre) : 0, color: "#FFED00" },
+      { id: "noviembre", name: "Noviembre", enCampana: ReportState.metrics.recuperadosEnCampanaNoviembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaNoviembre) : 472, preCampana: ReportState.metrics.recuperadosPreCampanaNoviembre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaNoviembre) : 0, color: "#00bfa5" },
+      { id: "diciembre", name: "Diciembre", enCampana: ReportState.metrics.recuperadosEnCampanaDiciembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaDiciembre) : 385, preCampana: ReportState.metrics.recuperadosPreCampanaDiciembre !== undefined ? Number(ReportState.metrics.recuperadosPreCampanaDiciembre) : 0, color: "#38bdf8" }
     ];
   } else {
     if (!ReportState.months.some(m => m.id === "noviembre")) {
       ReportState.months.push({
         id: "noviembre",
         name: "Noviembre",
-        enCampana: ReportState.metrics.recuperadosEnCampanaNoviembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaNoviembre) : 474,
+        enCampana: ReportState.metrics.recuperadosEnCampanaNoviembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaNoviembre) : 472,
         preCampana: 0,
         color: "#00bfa5"
       });
@@ -271,7 +271,7 @@ function ensureMonthsData() {
       ReportState.months.push({
         id: "diciembre",
         name: "Diciembre",
-        enCampana: ReportState.metrics.recuperadosEnCampanaDiciembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaDiciembre) : 237,
+        enCampana: ReportState.metrics.recuperadosEnCampanaDiciembre !== undefined ? Number(ReportState.metrics.recuperadosEnCampanaDiciembre) : 385,
         preCampana: 0,
         color: "#38bdf8"
       });
